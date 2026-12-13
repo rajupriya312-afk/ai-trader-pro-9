@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><title>AI Trader Intelligence — Phase 8.9 Live Paper Trading Performance Monitor</title>
+<style>
+:root{--bg:#07111f;--panel:#101d2e;--panel2:#14243a;--line:#263850;--text:#edf4ff;--muted:#9aabc1;--cyan:#36d6e7;--green:#24d18b;--red:#ff647c;--amber:#f4bd58;--purple:#b69cff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#132944 0,#07111f 48%);color:var(--text);font:14px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}button,select,input{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 13px;font-weight:800}.wrap{max-width:1320px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:2px}.title{font-size:clamp(25px,4vw,38px);font-weight:950;margin:2px 0}.sub,.muted{color:var(--muted)}.sub{margin:0}.pill,.tag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:5px 9px;font-size:10px;font-weight:850;white-space:nowrap}.pill{color:var(--amber)}.dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}.notice{margin:15px 0;padding:12px 14px;border:1px solid #66512c;background:#2a2418;color:#f2d9a0;border-radius:13px;font-size:12px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}.card{background:linear-gradient(145deg,#122238,#0e1a2a);border:1px solid var(--line);border-radius:15px;padding:15px;min-width:0}.span2{grid-column:span 2}.span3{grid-column:span 3}.span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}.label{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px;font-weight:850}.big{font-size:25px;font-weight:950;margin-top:4px}.muted{font-size:12px}.positive{color:var(--green)}.negative{color:var(--red)}h2{font-size:16px;margin:0 0 12px}h3{font-size:13px;margin:0}.row{display:flex;align-items:center;justify-content:space-between;gap:9px}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.select,.field input{background:#091626;border:1px solid var(--line);color:var(--text);padding:10px;border-radius:9px;min-width:125px;max-width:100%}.field{display:flex;flex-direction:column;gap:4px;min-width:0}.field label{font-size:11px;color:var(--muted)}.field input{width:100%;min-width:85px}.btn-buy{background:var(--green);color:#062216}.btn-sell{background:var(--red);color:#2b0810}.btn-alt{background:#21344d;color:var(--text);border:1px solid #344b68}.btn-amber{background:var(--amber);color:#271b07}.btn-active{outline:2px solid var(--cyan);outline-offset:1px}.agent-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}.agent{padding:10px;background:#0b1929;border:1px solid #20344b;border-radius:11px;display:flex;gap:9px;align-items:flex-start}.agent-icon{width:29px;height:29px;flex:none;border-radius:8px;background:#153449;color:var(--cyan);display:grid;place-items:center;font-weight:900}.agent p{margin:3px 0 0;color:var(--muted);font-size:11px}.tag{color:var(--purple);background:#2b2338;border:0}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}.table th{color:var(--muted);font-size:10px;text-transform:uppercase}.signal{font-size:24px;font-weight:950;margin:4px 0}.signal.buy{color:var(--green)}.signal.sell{color:var(--red)}.signal.wait{color:var(--amber)}.meter{height:7px;border-radius:20px;background:#26384d;overflow:hidden;margin:7px 0 10px}.meter span{display:block;height:100%;background:var(--cyan);width:50%}.chart{height:150px;width:100%;display:block;margin-top:6px}.small{font-size:11px}.footer{padding:20px 0 8px;color:var(--muted);font-size:11px;text-align:center}.mode-switch{display:flex;gap:7px;flex-wrap:wrap}.status{font-size:11px;padding:6px 9px;border-radius:8px;background:#0b1929;border:1px solid var(--line)}.asset-note{font-size:11px;color:var(--amber);margin-top:5px}.scroll{overflow:auto}.kpi{min-height:105px}.hidden{display:none}@media(max-width:850px){.span2,.span3,.span4,.span5,.span6,.span7,.span8{grid-column:span 12}.agent-list{grid-template-columns:1fr}.wrap{padding:11px}.big{font-size:23px}.card{padding:13px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div><div class="eyebrow">AI-POWERED MARKET INTELLIGENCE · PHASE 5</div><div class="title">AI Trader <span style="color:var(--cyan)">Command Center</span></div><p class="sub">11-agent research network · continuous multi-market scanning · manual + automatic paper trading</p></div><div class="pill"><span class="dot"></span> PAPER MODE ONLY</div></header>
+<div class="notice"><b>Important:</b> This website places no real orders. Crypto data is requested from Binance public endpoints when available. GOLD and XAU/USD are currently demo-only reference markets, not live gold quotes. Signals are educational rule-based calculations, not guaranteed predictions. No API keys are requested.</div>
+<div class="grid">
+<section class="card span3 kpi"><div class="label">Available virtual cash</div><div class="big" id="cash">$100.00</div><div class="muted">Starting capital: $100.00</div></section>
+<section class="card span3 kpi"><div class="label">Open position value</div><div class="big" id="positionValue">$0.00</div><div class="muted" id="positionMeta">No open positions</div></section>
+<section class="card span3 kpi"><div class="label">Unrealized P&amp;L</div><div class="big" id="unrealized">$0.00</div><div class="muted">After estimated closing fee</div></section>
+<section class="card span3 kpi"><div class="label">Realized P&amp;L</div><div class="big" id="realized">$0.00</div><div class="muted">Closed paper positions</div></section>
+<section class="card span7"><div class="row"><h2>Market &amp; trading desk</h2><span class="tag" id="feedTag">CONNECTING</span></div>
+<div class="controls" style="margin-bottom:12px"><div class="field"><label>Choose market</label><select class="select" id="asset"><option value="BTCUSDT">BTC / USDT</option><option value="ETHUSDT">ETH / USDT</option><option value="BNBUSDT">BNB / USDT</option><option value="SOLUSDT">SOL / USDT</option><option value="XRPUSDT">XRP / USDT</option><option value="GOLD">GOLD</option><option value="XAUUSD">XAU / USD</option></select></div><div class="field"><label>Order size (USD)</label><input id="amount" type="number" min="1" max="100" step="1" value="10"></div><div class="field"><label>Timeframe</label><select class="select" id="timeframe"><option value="1m">1m</option><option value="5m" selected>5m</option><option value="15m">15m</option><option value="1h">1h</option><option value="4h">4h</option><option value="1d">1d</option></select></div></div>
+<div class="row"><div><div class="label" id="assetName">BTC / USDT</div><div class="big" id="price">—</div><div class="small muted" id="priceMeta">Loading market data…</div></div><div style="text-align:right"><div class="label">Strategy decision</div><div class="signal wait" id="signal">WAIT</div><div class="small muted" id="confidence">Waiting for candles</div></div></div>
+<svg class="chart" id="chart" viewBox="0 0 600 150" preserveAspectRatio="none" aria-label="Recent market price chart"><polyline points="0,75 600,75" stroke="#31465f" stroke-width="1" fill="none" stroke-dasharray="5 5"/></svg>
+<div class="controls"><button class="btn-buy" id="buy">BUY / LONG</button><button class="btn-sell" id="sell">SELL / CLOSE</button><button class="btn-alt" id="refresh">Refresh market</button></div>
+<p class="small muted" id="tradeMessage">Choose a market and order amount. Manual trades use the selected market.</p><div class="asset-note" id="assetWarning"></div>
+</section>
+<section class="card span5"><div class="row"><h2>Signal analysis</h2><span class="tag" id="signalSource">INDICATORS</span></div><p id="reason" style="margin:5px 0 12px">Waiting for market candles.</p><div class="row"><span class="muted">RSI (14)</span><b id="rsi">—</b></div><div class="meter"><span id="rsiBar"></span></div><div class="row"><span class="muted">EMA trend (9 / 21)</span><b id="trend">—</b></div><div class="row" style="margin-top:10px"><span class="muted">Risk controls</span><b class="positive">Enabled</b></div><p class="small muted">EMA crossover + RSI confirmation. The score is a rule score, not a probability of profit.</p>
+<hr style="border:0;border-top:1px solid var(--line);margin:13px 0"><h2>Trading mode</h2><div class="mode-switch"><button class="btn-alt btn-active" id="manualMode">Manual</button><button class="btn-alt" id="autoMode">Automatic</button></div><p class="small muted" id="modeInfo">Manual mode: you decide when to open and close paper trades.</p><div class="controls"><div class="field"><label>Stop loss (%)</label><input id="stopPct" type="number" min="0.1" max="20" step="0.1" value="1.5"></div><div class="field"><label>Take profit (%)</label><input id="targetPct" type="number" min="0.1" max="50" step="0.1" value="3"></div><div class="field"><label>Auto risk / trade (%)</label><input id="riskPct" type="number" min="0.1" max="3" step="0.1" value="3"></div></div><p class="small muted">All entries (manual and automatic) are blocked if planned stop-loss risk exceeds 3% of current account equity. Automatic entries are sized to this budget and capped by available cash. Maximum 5 new entries per local calendar day. Stop execution can slip; this is not a guaranteed loss limit. Default stop loss: 1.5%, take profit: 3%. Fee assumption: 0.10% per side.</p></section>
+<section class="card span12" id="scannerPanel">
+ <div class="row"><h2>Phase 4 — 11-Agent Consensus Multi-Market Scanner</h2><span class="tag" id="scanStatus">STARTING SCANNER</span></div>
+ <div class="row" style="margin-bottom:10px"><p class="small muted" style="margin:0">Scans BTC, ETH, BNB, SOL and XRP from Binance public spot data every 30 seconds. GOLD and XAU/USD are demo-only and never receive live signals.</p><button class="btn-alt" id="scanNow">Scan now</button></div>
+ <div class="controls" style="margin-bottom:10px"><span class="status">Mode: <b>CONTINUOUS · 30 SEC</b></span><span class="status">Maximum planned risk: <b>3% of current equity</b> <span class="status">Daily entries: <b id="dailyTrades">0 / 5</b></span></span><span class="status" id="lastScan">Waiting for first scan…</span></div>
+ <div class="scroll"><table class="table"><thead><tr><th>Market</th><th>Price</th><th>Feed</th><th>Signal</th><th>RSI</th><th>EMA trend</th><th>Rule score</th><th>Agent consensus</th><th>Action</th></tr></thead><tbody id="scannerRows"><tr><td colspan="9" class="muted">Connecting to public market feeds…</td></tr></tbody></table></div>
+ <p class="small muted" id="scannerNote" style="margin-bottom:0">11/11 unanimous local rule-vote required. External news and Gemini are not connected; all agent votes are transparent local heuristics, not independent AI models. Automatic execution is OFF until selected.</p><div class="status" id="consensusDetail" style="margin-top:9px">Select a live crypto market to inspect the 11 agent votes.</div>
+</section>
+<section class="card span12"><div class="row"><h2>Specialist Agent Network — 11 agents</h2><span class="tag">RULE-BASED / LOCAL</span></div><div class="agent-list" id="agents"></div></section>
+<section class="card span12" id="phase5Panel">
+ <div class="row"><h2>Phase 5 — Intelligence Lab &amp; Strategy Validation</h2><span class="tag">HISTORICAL TEST · PAPER ONLY</span></div>
+ <p class="small muted">Runs a chronological EMA 9/21 + RSI confirmation test on the selected market's downloaded Binance candles. Entries use the next candle close; stop/target checks use subsequent closes to avoid using future data for the entry decision. GOLD/XAUUSD demo data is excluded.</p>
+ <div class="controls">
+  <div class="field"><label>Test market</label><select id="p5Market" class="select"><option value="BTCUSDT">BTC / USDT</option><option value="ETHUSDT">ETH / USDT</option><option value="BNBUSDT">BNB / USDT</option><option value="SOLUSDT">SOL / USDT</option><option value="XRPUSDT">XRP / USDT</option></select></div>
+  <div class="field"><label>Risk per trade (%)</label><input id="p5Risk" type="number" min="0.1" max="3" step="0.1" value="3"></div>
+  <div class="field"><label>Stop loss (%)</label><input id="p5Stop" type="number" min="0.1" max="20" step="0.1" value="1.5"></div>
+  <div class="field"><label>Take profit (%)</label><input id="p5Target" type="number" min="0.1" max="50" step="0.1" value="3"></div>
+  <button class="btn-alt" id="p5Run">Run Phase 5 test</button>
+ </div>
+ <div class="grid" style="margin-top:12px">
+  <div class="card span3"><div class="label">Ending equity</div><div class="big" id="p5Equity">—</div></div>
+  <div class="card span3"><div class="label">Win rate</div><div class="big" id="p5WinRate">—</div></div>
+  <div class="card span3"><div class="label">Profit factor</div><div class="big" id="p5PF">—</div></div>
+  <div class="card span3"><div class="label">Max drawdown</div><div class="big" id="p5DD">—</div></div>
+ </div>
+ <div class="row" style="margin-top:10px"><span class="status" id="p5Trades">Trades: not tested</span><span class="status" id="p5Expectancy">Expectancy: —</span></div>
+ <p class="small muted" id="p5Note" style="margin-bottom:0">No Phase 5 test run yet. This is a simplified historical simulation, not a forecast or proof of future profitability. Agent labels remain local rule-based heuristics, not 11 independent AI models.</p>
+</section>
+<section class="card span12" id="phase6Panel">
+ <div class="row"><h2>Phase 6 — Advanced Multi-Market Backtesting</h2><span class="tag">HISTORICAL DATA · PAPER ONLY</span></div>
+ <p class="small muted">Fetches up to 1,000 Binance spot candles for each supported crypto market, then runs the same EMA 9/21 + RSI long-only rules chronologically. Includes estimated 0.10% fee per side and configurable slippage. GOLD/XAUUSD remain demo-only and are excluded.</p>
+ <div class="controls">
+  <div class="field"><label>Timeframe</label><select id="p6Timeframe" class="select"><option value="1m">1m</option><option value="5m" selected>5m</option><option value="15m">15m</option><option value="1h">1h</option><option value="4h">4h</option><option value="1d">1d</option></select></div>
+  <div class="field"><label>Historical candles</label><select id="p6Candles" class="select"><option value="250">250</option><option value="500">500</option><option value="1000" selected>1,000</option></select></div>
+  <div class="field"><label>Risk per trade (%)</label><input id="p6Risk" type="number" min="0.1" max="3" step="0.1" value="3"></div>
+  <div class="field"><label>Stop loss (%)</label><input id="p6Stop" type="number" min="0.1" max="20" step="0.1" value="1.5"></div>
+  <div class="field"><label>Take profit (%)</label><input id="p6Target" type="number" min="0.1" max="50" step="0.1" value="3"></div>
+  <div class="field"><label>Slippage (bps per side)</label><input id="p6Slip" type="number" min="0" max="100" step="1" value="5"></div>
+  <button class="btn-alt" id="p6Run">Run all 5 markets</button>
+ </div>
+ <div class="row" style="margin:10px 0"><span class="status" id="p6Status">Ready · $100 independent starting equity per market</span><button class="btn-alt small" id="p6Clear">Clear saved report</button></div>
+ <div class="scroll"><table class="table"><thead><tr><th>Market</th><th>Candles</th><th>Trades</th><th>Win rate</th><th>Profit factor</th><th>Max DD</th><th>Ending equity</th><th>Net P&amp;L</th><th>OOS P&amp;L</th><th>Feed</th></tr></thead><tbody id="p6Rows"><tr><td colspan="10" class="muted">No Phase 6 report yet. Run all five markets.</td></tr></tbody></table></div>
+ <div class="grid" style="margin-top:12px">
+  <div class="card span3"><div class="label">Combined ending equity*</div><div class="big" id="p6Combined">—</div></div>
+  <div class="card span3"><div class="label">Combined net P&amp;L*</div><div class="big" id="p6Net">—</div></div>
+  <div class="card span3"><div class="label">Total trades</div><div class="big" id="p6TotalTrades">—</div></div>
+  <div class="card span3"><div class="label">Markets profitable</div><div class="big" id="p6Winners">—</div></div>
+ </div>
+ <p class="small muted" id="p6Note" style="margin-bottom:0">*Combined report means five separate $100 market tests added together ($500 initial research capital); it does not use or change your live $100 paper wallet. Out-of-sample is the final 30% of candles, evaluated separately. No trades are fabricated to reach a target. Results are historical simulations, not forecasts.</p>
+</section>
+<section class="card span12" id="phase7Panel">
+ <div class="row"><h2>Phase 7 — Strategy Optimization &amp; Walk-Forward Validation</h2><span class="tag">RESEARCH · PAPER ONLY</span></div>
+ <p class="small muted">Tests a small, predefined EMA/RSI parameter grid on historical Binance candles. The best training candidate is selected using training-period net P&amp;L, then frozen and evaluated on later validation and untouched test periods. Fees and configurable slippage are included. This reduces (but does not eliminate) overfitting; it cannot guarantee future returns.</p>
+ <div class="controls">
+  <div class="field"><label>Timeframe</label><select id="p7Timeframe" class="select"><option value="5m" selected>5m</option><option value="15m">15m</option><option value="1h">1h</option><option value="4h">4h</option><option value="1d">1d</option></select></div>
+  <div class="field"><label>Historical candles</label><select id="p7Candles" class="select"><option value="500">500</option><option value="1000" selected>1,000</option></select></div>
+  <div class="field"><label>Risk per trade (%)</label><input id="p7Risk" type="number" min="0.1" max="3" step="0.1" value="1"></div>
+  <div class="field"><label>Stop loss (%)</label><input id="p7Stop" type="number" min="0.2" max="10" step="0.1" value="1.5"></div>
+  <div class="field"><label>Take profit (%)</label><input id="p7Target" type="number" min="0.2" max="20" step="0.1" value="3"></div>
+  <div class="field"><label>Slippage (bps / side)</label><input id="p7Slip" type="number" min="0" max="100" step="1" value="5"></div>
+  <button class="btn-alt" id="p7Run">Optimize 5 markets</button>
+ </div>
+ <div class="row" style="margin:10px 0"><span class="status" id="p7Status">Ready · 60% train / 20% validation / 20% untouched test</span><button class="btn-alt small" id="p7Clear">Clear Phase 7 report</button></div>
+ <div class="scroll"><table class="table"><thead><tr><th>Market</th><th>Selected EMA</th><th>RSI range</th><th>Train P&amp;L</th><th>Validation P&amp;L</th><th>Test P&amp;L</th><th>Test trades</th><th>Test PF</th><th>Test DD</th><th>Assessment</th></tr></thead><tbody id="p7Rows"><tr><td colspan="10" class="muted">No Phase 7 report yet. Run optimization.</td></tr></tbody></table></div>
+ <p class="small muted" id="p7Note" style="margin-bottom:0">Each market starts with an independent $100 simulated account. Candidate selection uses only the first 60% of candles. The final 20% is not used for selection. A minimum of 5 training trades is required for candidate eligibility; otherwise the result is marked insufficient rather than forcing a strategy. This research does not touch the live paper wallet.</p>
+</section>
+
+<section class="card span12" id="phase8Panel">
+ <div class="row"><h2>Phase 8 — Advanced Strategy Research Engine</h2><span class="tag">RESEARCH · PAPER ONLY</span></div>
+ <p class="small muted">Compares four fixed rule-based strategy variants using Binance historical candles: EMA/RSI baseline, MACD confirmation, ADX trend filter, and MACD + ADX + relative-volume confirmation. The winner is selected using training data only, then frozen for validation and untouched test periods. No strategy is promoted to live trading.</p>
+ <div class="controls">
+  <div class="field"><label>Timeframe</label><select id="p8Timeframe" class="select"><option value="15m">15m</option><option value="1h" selected>1h</option><option value="4h">4h</option><option value="1d">1d</option></select></div>
+  <div class="field"><label>Historical candles</label><select id="p8Candles" class="select"><option value="500">500</option><option value="1000" selected>1,000 (Binance API limit)</option></select></div>
+  <div class="field"><label>Risk per trade (%)</label><input id="p8Risk" type="number" min="0.1" max="1" step="0.1" value="1"></div>
+  <div class="field"><label>Stop loss (%)</label><input id="p8Stop" type="number" min="0.2" max="10" step="0.1" value="1.5"></div>
+  <div class="field"><label>Take profit (%)</label><input id="p8Target" type="number" min="0.2" max="20" step="0.1" value="3"></div>
+  <div class="field"><label>Slippage (bps / side)</label><input id="p8Slip" type="number" min="0" max="100" step="1" value="5"></div>
+  <button class="btn-alt" id="p8Run">Research 5 markets</button>
+ </div>
+ <div class="row" style="margin:10px 0"><span class="status" id="p8Status">Ready · 60% train / 20% validation / 20% untouched test</span><button class="btn-alt small" id="p8Clear">Clear Phase 8 report</button></div>
+ <div class="scroll"><table class="table"><thead><tr><th>Market</th><th>Selected strategy</th><th>Train P&amp;L / trades</th><th>Validation P&amp;L / trades</th><th>Test P&amp;L / trades</th><th>Test PF</th><th>Test DD</th><th>Assessment</th></tr></thead><tbody id="p8Rows"><tr><td colspan="8" class="muted">No Phase 8 report yet. Run research.</td></tr></tbody></table></div>
+ <p class="small muted" id="p8Note" style="margin-bottom:0">Each market uses an independent $100 research account. Strategy selection uses only training P&amp;L. Test assessment requires at least 10 closed test trades, positive validation and test P&amp;L, profit factor above 1, and test drawdown below 10%. Failing or insufficient results are not promoted. This is a research screen, not proof of profitability.</p>
+</section>
+
+
+<section class="card span12" id="phase82Panel">
+ <div class="row"><h2>Phase 8.2 — Backtesting Accuracy & Trade Audit Engine</h2><span class="tag">AUDIT · PAPER RESEARCH ONLY</span></div>
+ <p class="small muted">Independent audit of candle integrity, fills, fees, slippage and trade-by-trade exits. Binance candles are fetched in pages of up to 1,000. Entry is at the next candle open; if stop and target are both touched in one candle, stop is assumed first. Research never changes the $100 paper wallet.</p>
+ <div class="controls">
+  <div class="field"><label>Timeframe</label><select id="p82Timeframe" class="select"><option value="15m">15m</option><option value="1h" selected>1h</option><option value="4h">4h</option><option value="1d">1d</option></select></div>
+  <div class="field"><label>Historical candles</label><select id="p82Candles" class="select"><option value="1000">1,000</option><option value="4320" selected>4,320</option><option value="8760">8,760</option></select></div>
+  <div class="field"><label>Risk per trade (%)</label><input id="p82Risk" type="number" min="0.1" max="1" step="0.1" value="1"></div>
+  <div class="field"><label>Stop loss (%)</label><input id="p82Stop" type="number" min="0.2" max="10" step="0.1" value="1.5"></div>
+  <div class="field"><label>Take profit (%)</label><input id="p82Target" type="number" min="0.2" max="20" step="0.1" value="3"></div>
+  <div class="field"><label>Slippage (bps / side)</label><input id="p82Slip" type="number" min="0" max="100" step="1" value="5"></div>
+  <button class="btn-alt" id="p82Run">Run 5-market audit</button>
+ </div>
+ <div class="row" style="margin:10px 0"><span class="status" id="p82Status">Ready · paginated closed candles · trade-level audit</span><button class="btn-alt small" id="p82Clear">Clear Phase 8.2 report</button></div>
+ <div class="scroll"><table class="table"><thead><tr><th>Market</th><th>Closed candles</th><th>Duplicates</th><th>Gaps</th><th>Trades</th><th>Net P&amp;L</th><th>Profit factor</th><th>Max DD</th><th>Data audit</th></tr></thead><tbody id="p82Rows"><tr><td colspan="9" class="muted">No Phase 8.2 audit yet. Run the audit.</td></tr></tbody></table></div>
+ <div class="controls" style="margin-top:12px"><div class="field"><label>Trade ledger market</label><select id="p82LedgerMarket" class="select"><option value="BTCUSDT">BTC / USDT</option><option value="ETHUSDT">ETH / USDT</option><option value="BNBUSDT">BNB / USDT</option><option value="SOLUSDT">SOL / USDT</option><option value="XRPUSDT">XRP / USDT</option></select></div></div>
+ <div class="scroll"><table class="table"><thead><tr><th>#</th><th>Entry time (UTC)</th><th>Exit time (UTC)</th><th>Entry</th><th>Exit</th><th>Exit reason</th><th>Net P&amp;L</th><th>Equity after</th></tr></thead><tbody id="p82Ledger"><tr><td colspan="8" class="muted">Run the audit to view individual trades.</td></tr></tbody></table></div>
+ <p class="small muted" id="p82Note" style="margin-bottom:0">Data audit checks closed candles, OHLC consistency, duplicate timestamps and missing intervals. Estimated taker fee is 0.10% per side. Historical simulation is not a forecast or proof of profitability.</p>
+</section>
+
+
+<section class="card span12" id="phase83Panel">
+ <div class="row"><h2>Phase 8.3 — Execution Integrity & Portfolio Risk Audit</h2><span class="tag">STRICT SEQUENTIAL · PAPER RESEARCH ONLY</span></div>
+ <p class="small muted">Re-runs the historical audit with one position per market, explicit entry/exit fees and slippage, next-bar-open entries, conservative OHLC stop/target handling, equity reconciliation and overlap checks. This is an independent diagnostic; it does not place orders or change the $100 paper wallet.</p>
+ <div class="controls">
+  <div class="field"><label>Timeframe</label><select id="p83Timeframe" class="select"><option value="15m">15m</option><option value="1h" selected>1h</option><option value="4h">4h</option><option value="1d">1d</option></select></div>
+  <div class="field"><label>Historical candles</label><select id="p83Candles" class="select"><option value="1000">1,000</option><option value="4320" selected>4,320</option><option value="8760">8,760</option></select></div>
+  <div class="field"><label>Risk budget (%)</label><input id="p83Risk" type="number" min="0.1" max="1" step="0.1" value="1"></div>
+  <div class="field"><label>Stop loss (%)</label><input id="p83Stop" type="number" min="0.2" max="10" step="0.1" value="1.5"></div>
+  <div class="field"><label>Take profit (%)</label><input id="p83Target" type="number" min="0.2" max="20" step="0.1" value="3"></div>
+  <div class="field"><label>Slippage (bps / side)</label><input id="p83Slip" type="number" min="0" max="100" step="1" value="5"></div>
+  <button class="btn-alt" id="p83Run">Run 5-market integrity audit</button>
+ </div>
+ <div class="row" style="margin:10px 0"><span class="status" id="p83Status">Ready · strict single-position sequencing · full cost reconciliation</span><button class="btn-alt small" id="p83Clear">Clear Phase 8.3 report</button></div>
+ <div class="scroll"><table class="table"><thead><tr><th>Market</th><th>Candles</th><th>Trades</th><th>Net P&amp;L</th><th>Profit factor</th><th>Max DD</th><th>Overlaps</th><th>Cost audit</th><th>Equity audit</th><th>Result</th></tr></thead><tbody id="p83Rows"><tr><td colspan="10" class="muted">No Phase 8.3 audit yet. Run the audit.</td></tr></tbody></table></div>
+ <div class="controls" style="margin-top:12px"><div class="field"><label>Trade ledger market</label><select id="p83LedgerMarket" class="select"><option value="BTCUSDT">BTC / USDT</option><option value="ETHUSDT">ETH / USDT</option><option value="BNBUSDT">BNB / USDT</option><option value="SOLUSDT">SOL / USDT</option><option value="XRPUSDT">XRP / USDT</option></select></div></div>
+ <div class="scroll"><table class="table"><thead><tr><th>#</th><th>Entry UTC</th><th>Exit UTC</th><th>Entry fill</th><th>Exit fill</th><th>Reason</th><th>Entry fee</th><th>Exit fee</th><th>Net P&amp;L</th><th>Equity after</th></tr></thead><tbody id="p83Ledger"><tr><td colspan="10" class="muted">Run the audit to view individual trades.</td></tr></tbody></table></div>
+ <p class="small muted" id="p83Note" style="margin-bottom:0">Rules: one open position maximum per market; no same-bar re-entry after exit; entries at next candle open; entry and exit fees both deducted explicitly; slippage applied adversely on both sides; if stop and target are both touched in one candle, stop is assumed first. No result is a profitability guarantee.</p>
+</section>
+
+
+<section class="card span12" id="phase84Panel">
+ <div class="row"><h2>Phase 8.4 — Adaptive Strategy Optimization & Risk Control</h2><span class="tag">WALK-FORWARD · PAPER RESEARCH ONLY</span></div>
+ <p class="small muted">Compares three predefined rule-based strategies on the training segment only, freezes the winner, then evaluates it on untouched validation and test segments. Position risk adapts to recent ATR volatility (lower risk in higher volatility). Each market has an independent $100 simulation. This research does not alter the paper wallet or place orders.</p>
+ <div class="controls">
+  <div class="field"><label>Timeframe</label><select id="p84Timeframe" class="select"><option value="15m">15m</option><option value="1h" selected>1h</option><option value="4h">4h</option><option value="1d">1d</option></select></div>
+  <div class="field"><label>Historical candles</label><select id="p84Candles" class="select"><option value="1000">1,000</option><option value="4320" selected>4,320</option><option value="8760">8,760</option></select></div>
+  <div class="field"><label>Base risk (%)</label><input id="p84Risk" type="number" min="0.1" max="1" step="0.1" value="1"></div>
+  <div class="field"><label>Stop loss (%)</label><input id="p84Stop" type="number" min="0.2" max="10" step="0.1" value="1.5"></div>
+  <div class="field"><label>Take profit (%)</label><input id="p84Target" type="number" min="0.2" max="20" step="0.1" value="3"></div>
+  <div class="field"><label>Slippage (bps / side)</label><input id="p84Slip" type="number" min="0" max="100" step="1" value="5"></div>
+  <button class="btn-alt" id="p84Run">Run adaptive research on 5 markets</button>
+ </div>
+ <div class="row" style="margin:10px 0"><span class="status" id="p84Status">Ready · 60% train / 20% validation / 20% untouched test</span><button class="btn-alt small" id="p84Clear">Clear Phase 8.4 report</button></div>
+ <div class="scroll"><table class="table"><thead><tr><th>Market</th><th>Frozen strategy</th><th>Train P&amp;L / trades</th><th>Validation P&amp;L / trades</th><th>Test P&amp;L / trades</th><th>Test PF</th><th>Test DD</th><th>Avg risk</th><th>Assessment</th></tr></thead><tbody id="p84Rows"><tr><td colspan="9" class="muted">No Phase 8.4 report yet. Run adaptive research.</td></tr></tbody></table></div>
+ <p class="small muted" id="p84Note" style="margin-bottom:0">Risk adaptation: ATR/close below 1% = 100% of base risk; 1–2% = 50%; above 2% = 25%. Fees are estimated at 0.10% per side plus configured slippage. A strategy is not accepted unless training, validation and untouched test each have enough trades and positive results. Even a research pass is not proof of future profitability.</p>
+</section>
+
+<section class="card span12" id="phase85Panel">
+ <div class="row"><h2>Phase 8.5 — Multi-Filter Strategy Validation</h2><span class="tag">STRICT WALK-FORWARD · PAPER RESEARCH ONLY</span></div>
+ <p class="small muted">Tests four fixed rule-based candidates using EMA trend, RSI, MACD and ADX trend-strength filters. Candidate selection uses training data only; the selected candidate is frozen before validation and untouched test. Sideways/weak-trend conditions are filtered rather than forced into trades. Each market uses a separate $100 simulation.</p>
+ <div class="controls">
+  <div class="field"><label>Timeframe</label><select id="p85Timeframe" class="select"><option value="15m">15m</option><option value="1h" selected>1h</option><option value="4h">4h</option><option value="1d">1d</option></select></div>
+  <div class="field"><label>Historical candles</label><select id="p85Candles" class="select"><option value="1000">1,000</option><option value="4320" selected>4,320</option><option value="8760">8,760</option></select></div>
+  <div class="field"><label>Risk / trade (%)</label><input id="p85Risk" type="number" min="0.1" max="1" step="0.1" value="0.5"></div>
+  <div class="field"><label>Stop loss (%)</label><input id="p85Stop" type="number" min="0.2" max="10" step="0.1" value="1.5"></div>
+  <div class="field"><label>Take profit (%)</label><input id="p85Target" type="number" min="0.2" max="20" step="0.1" value="3"></div>
+  <div class="field"><label>Slippage (bps / side)</label><input id="p85Slip" type="number" min="0" max="100" step="1" value="5"></div>
+  <button class="btn-alt" id="p85Run">Validate 5 markets</button>
+ </div>
+ <div class="row" style="margin:10px 0"><span class="status" id="p85Status">Ready · 60% train / 20% validation / 20% untouched test</span><button class="btn-alt small" id="p85Clear">Clear Phase 8.5 report</button></div>
+ <div class="scroll"><table class="table"><thead><tr><th>Market</th><th>Frozen candidate</th><th>Train P&amp;L / trades</th><th>Validation P&amp;L / trades</th><th>Test P&amp;L / trades</th><th>Test PF</th><th>Test DD</th><th>Test trades</th><th>Assessment</th></tr></thead><tbody id="p85Rows"><tr><td colspan="9" class="muted">No Phase 8.5 report yet. Run validation.</td></tr></tbody></table></div>
+ <p class="small muted" id="p85Note" style="margin-bottom:0">PASS requires at least 10 trades in each segment, positive train/validation/test P&amp;L, test profit factor above 1.10 and test drawdown below 10%. 30+ test trades are preferred; smaller samples are marked low-sample, never promoted. No strategy is automatically enabled for trading.</p>
+</section>
+
+<section class="card span12" id="phase86Panel">
+ <div class="row"><h2>Phase 8.6 — Market Regime & Directional Diagnostics</h2><span class="tag">OUT-OF-SAMPLE DIAGNOSTICS · PAPER ONLY</span></div>
+ <p class="small muted">Separately diagnoses long, short and sideways-regime rule sets on the untouched final 20% of downloaded candles. Regimes use EMA50 slope and ADX; directional signals use EMA12/26 and RSI. Each bucket is simulated independently with fees and slippage. This is a diagnostic comparison, not strategy optimization or a live signal.</p>
+ <div class="controls">
+  <div class="field"><label>Timeframe</label><select id="p86Timeframe" class="select"><option value="15m">15m</option><option value="1h" selected>1h</option><option value="4h">4h</option><option value="1d">1d</option></select></div>
+  <div class="field"><label>Historical candles</label><select id="p86Candles" class="select"><option value="1000">1,000</option><option value="4320" selected>4,320</option><option value="8760">8,760</option></select></div>
+  <div class="field"><label>Risk / trade (%)</label><input id="p86Risk" type="number" min="0.1" max="1" step="0.1" value="0.5"></div>
+  <div class="field"><label>Stop loss (%)</label><input id="p86Stop" type="number" min="0.2" max="10" step="0.1" value="1.5"></div>
+  <div class="field"><label>Take profit (%)</label><input id="p86Target" type="number" min="0.2" max="20" step="0.1" value="3"></div>
+  <div class="field"><label>Slippage (bps / side)</label><input id="p86Slip" type="number" min="0" max="100" step="1" value="5"></div>
+  <button class="btn-alt" id="p86Run">Run diagnostics on 5 markets</button>
+ </div>
+ <div class="row" style="margin:10px 0"><span class="status" id="p86Status">Ready · final 20% untouched test segment only</span><button class="btn-alt small" id="p86Clear">Clear Phase 8.6 report</button></div>
+ <div class="scroll"><table class="table"><thead><tr><th>Market</th><th>Bull long P&amp;L / trades</th><th>Bull PF</th><th>Bear short P&amp;L / trades</th><th>Bear PF</th><th>Sideways P&amp;L / trades</th><th>Sideways PF</th><th>Assessment</th></tr></thead><tbody id="p86Rows"><tr><td colspan="8" class="muted">No Phase 8.6 report yet. Run diagnostics.</td></tr></tbody></table></div>
+ <p class="small muted" id="p86Note" style="margin-bottom:0">Each regime bucket starts with an independent $100 test account. A bucket is only considered diagnostically promising with at least 30 closed trades, positive net P&amp;L and profit factor above 1.10. Insufficient trades are not treated as a pass. No orders are placed and the paper wallet is unchanged.</p>
+</section>
+
+
+<section class="card span12" id="phase87Panel">
+ <div class="row"><h2>Phase 8.7 — Portfolio-Level Risk & Correlation Analysis</h2><span class="tag">PORTFOLIO DIAGNOSTICS · PAPER ONLY</span></div>
+ <p class="small muted">Downloads the same closed Binance candles for BTC, ETH, BNB, SOL and XRP, aligns returns by timestamp, measures pairwise Pearson correlation and compares equal-weight with inverse-volatility allocations. Reports portfolio drawdown and concentration risk. This is a historical diagnostic only; it does not place orders or change the $100 paper wallet.</p>
+ <div class="controls">
+  <div class="field"><label>Timeframe</label><select id="p87Timeframe" class="select"><option value="15m">15m</option><option value="1h" selected>1h</option><option value="4h">4h</option><option value="1d">1d</option></select></div>
+  <div class="field"><label>Historical candles</label><select id="p87Candles" class="select"><option value="1000">1,000</option><option value="4320" selected>4,320</option><option value="8760">8,760</option></select></div>
+  <div class="field"><label>Risk budget / market (%)</label><input id="p87Risk" type="number" min="0.1" max="1" step="0.1" value="0.5"></div>
+  <div class="field"><label>High-correlation threshold</label><input id="p87Corr" type="number" min="0.5" max="0.99" step="0.01" value="0.75"></div>
+  <button class="btn-alt" id="p87Run">Run portfolio audit</button>
+ </div>
+ <div class="row" style="margin:10px 0"><span class="status" id="p87Status">Ready · aligned closed-candle returns required</span><button class="btn-alt small" id="p87Clear">Clear Phase 8.7 report</button></div>
+ <div class="stats" id="p87Stats">
+  <div class="stat"><div class="label">Aligned observations</div><div class="value">—</div></div><div class="stat"><div class="label">Equal-weight portfolio DD</div><div class="value">—</div></div><div class="stat"><div class="label">Inverse-vol portfolio DD</div><div class="value">—</div></div><div class="stat"><div class="label">High-correlation pairs</div><div class="value">—</div></div>
+ </div>
+ <h3 style="margin-top:14px">Pairwise return correlation</h3>
+ <div class="scroll"><table class="table"><thead><tr><th>Market</th><th>BTC</th><th>ETH</th><th>BNB</th><th>SOL</th><th>XRP</th></tr></thead><tbody id="p87Matrix"><tr><td colspan="6" class="muted">No Phase 8.7 report yet.</td></tr></tbody></table></div>
+ <h3 style="margin-top:14px">Risk allocation & data audit</h3>
+ <div class="scroll"><table class="table"><thead><tr><th>Market</th><th>Volatility / bar</th><th>Inverse-vol weight</th><th>Risk budget</th><th>Closed candles</th><th>Duplicates</th><th>Gaps</th></tr></thead><tbody id="p87Rows"><tr><td colspan="7" class="muted">Run the portfolio audit to view allocation diagnostics.</td></tr></tbody></table></div>
+ <p class="small muted" id="p87Note" style="margin-bottom:0">Correlation is calculated from timestamp-aligned close-to-close returns. Inverse-volatility weights are normalized across available markets; they are not optimized returns or guaranteed risk parity. Portfolio drawdown is calculated on a synthetic fully invested basket with no leverage. Estimated fee/slippage are not included in the correlation series.</p>
+</section>
+
+<section class="card span12" id="phase88Panel">
+ <div class="row"><h2>Phase 8.8 — Monte Carlo Simulation & Portfolio Stress Testing</h2><span class="tag">RISK SIMULATION · PAPER RESEARCH ONLY</span></div>
+ <p class="small muted">Builds synchronized multi-market return vectors from closed Binance candles, then runs block-bootstrap Monte Carlo paths. The stress case increases common-market exposure to model a correlation shock. Simulations are scenario analysis, not forecasts, guarantees, or trade signals; no orders or wallet changes occur.</p>
+ <div class="controls">
+  <div class="field"><label>Timeframe</label><select id="p88Timeframe" class="select"><option value="15m">15m</option><option value="1h" selected>1h</option><option value="4h">4h</option><option value="1d">1d</option></select></div>
+  <div class="field"><label>Historical candles</label><select id="p88Candles" class="select"><option value="1000">1,000</option><option value="4320" selected>4,320</option><option value="8760">8,760</option></select></div>
+  <div class="field"><label>Simulated paths</label><select id="p88Paths" class="select"><option value="500">500</option><option value="1000" selected>1,000</option><option value="2000">2,000</option></select></div>
+  <div class="field"><label>Forecast horizon (bars)</label><select id="p88Horizon" class="select"><option value="30">30</option><option value="90" selected>90</option><option value="180">180</option></select></div>
+  <div class="field"><label>Starting portfolio ($)</label><input id="p88Capital" type="number" min="100" max="1000000" step="100" value="500"></div>
+  <button class="btn-alt" id="p88Run">Run Monte Carlo stress test</button>
+ </div>
+ <div class="row" style="margin:10px 0"><span class="status" id="p88Status">Ready · requires aligned closed-candle returns</span><button class="btn-alt small" id="p88Clear">Clear Phase 8.8 report</button></div>
+ <div class="stats" id="p88Stats">
+  <div class="stat"><div class="label">Median ending equity</div><div class="value">—</div></div><div class="stat"><div class="label">95th percentile max drawdown</div><div class="value">—</div></div><div class="stat"><div class="label">Loss probability</div><div class="value">—</div></div><div class="stat"><div class="label">50% capital-loss probability</div><div class="value">—</div></div>
+ </div>
+ <h3 style="margin-top:14px">Baseline Monte Carlo distribution</h3>
+ <div class="scroll"><table class="table"><thead><tr><th>Scenario</th><th>5th percentile equity</th><th>Median equity</th><th>95th percentile equity</th><th>Median max DD</th><th>95th percentile max DD</th><th>Loss probability</th><th>50% loss probability</th></tr></thead><tbody id="p88Baseline"><tr><td colspan="8" class="muted">No Phase 8.8 simulation yet.</td></tr></tbody></table></div>
+ <h3 style="margin-top:14px">Correlation-shock stress distribution</h3>
+ <div class="scroll"><table class="table"><thead><tr><th>Scenario</th><th>5th percentile equity</th><th>Median equity</th><th>95th percentile equity</th><th>Median max DD</th><th>95th percentile max DD</th><th>Loss probability</th><th>50% loss probability</th></tr></thead><tbody id="p88Stress"><tr><td colspan="8" class="muted">No Phase 8.8 stress test yet.</td></tr></tbody></div>
+ <p class="small muted" id="p88Note" style="margin-bottom:0">Method: synchronized vector block-bootstrap (6-bar blocks) keeps observed cross-market dependence and some short-run sequence structure. Stress scenario blends each market's return with the same-time cross-market average to increase common exposure. Equal-weight basket, no leverage, fees or slippage excluded. Historical returns do not define future probabilities.</p>
+</section>
+
+
+<section class="card span12" id="phase89Panel">
+ <div class="row"><h2>Phase 8.9 — Live Paper Trading & Performance Monitoring</h2><span class="tag">PAPER ACCOUNT · PERFORMANCE AUDIT</span></div>
+ <p class="small muted">Monitors the existing paper wallet and closed-trade ledger. Captures equity snapshots, summarizes realized P&amp;L by period, and tracks win rate, profit factor and observed drawdown. It does not open or close positions, fetch private account data, or place exchange orders.</p>
+ <div class="controls">
+  <div class="field"><label>Snapshot interval</label><select id="p89Interval" class="select"><option value="30">30 seconds</option><option value="60" selected>1 minute</option><option value="300">5 minutes</option></select></div>
+  <button class="btn-alt" id="p89Start">Start monitoring</button>
+  <button class="btn-alt" id="p89Stop" disabled>Pause monitoring</button>
+  <button class="btn-alt" id="p89Capture">Capture snapshot now</button>
+  <button class="btn-alt" id="p89Export">Export CSV</button>
+ </div>
+ <div class="row" style="margin:10px 0"><span class="status" id="p89Status">Monitoring paused · no snapshot captured yet</span><button class="btn-alt small" id="p89Clear">Clear Phase 8.9 monitoring data</button></div>
+ <div class="stats" id="p89Stats">
+  <div class="stat"><div class="label">Current paper equity</div><div class="value" id="p89Equity">$100.00</div></div>
+  <div class="stat"><div class="label">Realized P&amp;L · today</div><div class="value" id="p89Day">$0.00</div></div>
+  <div class="stat"><div class="label">Realized P&amp;L · 7 days</div><div class="value" id="p89Week">$0.00</div></div>
+  <div class="stat"><div class="label">Realized P&amp;L · 30 days</div><div class="value" id="p89Month">$0.00</div></div>
+  <div class="stat"><div class="label">Closed-trade win rate</div><div class="value" id="p89Win">—</div></div>
+  <div class="stat"><div class="label">Profit factor</div><div class="value" id="p89PF">—</div></div>
+  <div class="stat"><div class="label">Observed snapshot max drawdown</div><div class="value" id="p89DD">—</div></div>
+  <div class="stat"><div class="label">Snapshots / closed trades</div><div class="value" id="p89Counts">0 / 0</div></div>
+ </div>
+ <h3 style="margin-top:14px">Recent paper-equity snapshots</h3>
+ <div class="scroll"><table class="table"><thead><tr><th>Captured (local)</th><th>Cash</th><th>Open position value</th><th>Unrealized P&amp;L</th><th>Realized P&amp;L</th><th>Total equity</th><th>Drawdown</th></tr></thead><tbody id="p89Snapshots"><tr><td colspan="7" class="muted">No snapshots yet. Capture one or start monitoring.</td></tr></tbody></table></div>
+ <h3 style="margin-top:14px">Closed-trade performance by market</h3>
+ <div class="scroll"><table class="table"><thead><tr><th>Market</th><th>Closed trades</th><th>Wins</th><th>Losses</th><th>Net realized P&amp;L</th><th>Profit factor</th><th>Win rate</th></tr></thead><tbody id="p89Markets"><tr><td colspan="7" class="muted">No closed paper trades yet.</td></tr></tbody></table></div>
+ <p class="small muted" id="p89Note" style="margin-bottom:0">Equity = available cash + marked value of open positions. Snapshot drawdown is calculated only from snapshots collected by this browser, so it can miss intraperiod peaks and troughs. Daily/weekly/monthly P&amp;L uses closed SELL ledger entries; legacy trades without machine-readable timestamps may be excluded from period totals. Metrics describe this simulated paper account only.</p>
+</section>
+
+<section class="card span7"><div class="row"><h2>Open paper positions</h2><button class="btn-alt small" id="reset">Reset $100 account</button></div><div class="scroll"><table class="table"><thead><tr><th>Market</th><th>Side</th><th>Entry</th><th>Last</th><th>Value</th><th>P&amp;L</th><th>Action</th></tr></thead><tbody id="positions"><tr><td colspan="7" class="muted">No open positions.</td></tr></tbody></table></div></section>
+<section class="card span5"><h2>Time Machine — quick EMA preview</h2><p class="muted small">Tests EMA 9/21 crossover on downloaded historical candles for crypto. Demo gold candles are synthetic and must not be treated as historical market data.</p><div class="controls"><div class="field" style="flex:1"><label>Historical candles</label><select id="candleCount" class="select" style="width:100%"><option value="100">100</option><option value="250" selected>250</option><option value="500">500</option></select></div><button class="btn-alt" id="backtest">Run test</button></div><div class="big" id="backtestResult">—</div><div class="small muted" id="backtestMeta">No backtest run yet.</div></section>
+<section class="card span12"><h2>Paper trade history</h2><div class="scroll"><table class="table"><thead><tr><th>Time</th><th>Market</th><th>Action</th><th>Notional</th><th>Price</th><th>Net P&amp;L</th></tr></thead><tbody id="history"><tr><td colspan="6" class="muted">No trades yet.</td></tr></tbody></table></div></section>
+</div><div class="footer">AI Trader Intelligence · Phase 8.9 · paper performance monitoring · Max 5 entries/day · Paper trading only · No exchange API keys stored</div></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const START=100,FEE=0.001;
+const assets={BTCUSDT:{name:'BTC / USDT',symbol:'BTCUSDT',demo:68000},ETHUSDT:{name:'ETH / USDT',symbol:'ETHUSDT',demo:3500},BNBUSDT:{name:'BNB / USDT',symbol:'BNBUSDT',demo:620},SOLUSDT:{name:'SOL / USDT',symbol:'SOLUSDT',demo:145},XRPUSDT:{name:'XRP / USDT',symbol:'XRPUSDT',demo:2.1},GOLD:{name:'GOLD',symbol:null,demo:2650},XAUUSD:{name:'XAU / USD',symbol:null,demo:2650}};
+const agentDefs=[['⌁','01. Market Scanner','Votes from live Binance ticker and candle availability.'],['✓','02. Data Quality','Votes only when enough valid candle closes are present.'],['▥','03. Technical Analyst','Votes using EMA 9/21 trend and RSI range.'],['◌','04. News / Sentiment','Uses candle/volume sentiment proxy only; no external news feed is connected.'],['↗','05. Entry Analyst','Checks bullish/bearish entry confirmation.'],['↘','06. Exit Analyst','Checks momentum direction and existing-position exit context.'],['◴','07. Time Machine','Checks recent versus prior candle-window momentum.'],['⬡','08. Risk Manager','Vetoes entries if planned stop risk exceeds 3% equity.'],['◉','09. Portfolio Manager','Checks available cash, existing position and daily entry cap.'],['ϟ','10. Execution & Alerts','Checks paper-execution readiness and daily trade limit.'],['✦','11. AI Research Analyst','Local technical synthesis only; Gemini is not connected.']];
+$('agents').innerHTML=agentDefs.map(a=>`<div class="agent"><div class="agent-icon">${a[0]}</div><div style="flex:1"><div class="row"><h3>${a[1]}</h3><span class="tag">LOCAL</span></div><p>${a[2]}</p></div></div>`).join('');
+let cash=START,realized=0,positions={},history=[],marketData={},mode='manual',autoTimer=null,lastAutoCandle={};
+const DAILY_LIMIT=5,MAX_RISK=0.03;let dailyKey=new Date().toLocaleDateString('en-CA'),tradesToday=0;
+function money(v){return '$'+Number(v||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}function selected(){return $('asset').value}function marketName(k){return assets[k]?.name||k}function currentPrice(k=selected()){return marketData[k]?.price||assets[k].demo}function setMsg(s){$('tradeMessage').textContent=s}
+function save(){try{localStorage.setItem('aiTraderPhase4',JSON.stringify({cash,realized,positions,history,dailyKey,tradesToday}))}catch(e){}}
+function restore(){try{const d=JSON.parse(localStorage.getItem('aiTraderPhase4')||localStorage.getItem('aiTraderPhase3')||localStorage.getItem('aiTraderPhase2')||'null');if(d&&Number.isFinite(d.cash)&&d.cash>=0){cash=d.cash;realized=Number(d.realized)||0;positions=d.positions||{};history=Array.isArray(d.history)?d.history:[];dailyKey=d.dailyKey||new Date().toLocaleDateString('en-CA');tradesToday=Number.isFinite(Number(d.tradesToday))?Number(d.tradesToday):history.filter(x=>x.action==='BUY'&&new Date(x.time).toLocaleDateString('en-CA')===dailyKey).length}if(dailyKey!==new Date().toLocaleDateString('en-CA')){dailyKey=new Date().toLocaleDateString('en-CA');tradesToday=0}}catch(e){}}
+function ema(a,n){if(!a.length)return[];const k=2/(n+1),o=[a[0]];for(let i=1;i<a.length;i++)o.push(a[i]*k+o[i-1]*(1-k));return o}
+function calcRsi(a,n=14){if(a.length<n+1)return null;let g=0,l=0;for(let i=a.length-n;i<a.length;i++){const d=a[i]-a[i-1];if(d>0)g+=d;else l-=d}if(l===0)return 100;return 100-100/(1+(g/n)/(l/n))}
+function analyze(k=selected()){const d=marketData[k];if(!d||!d.closes||d.closes.length<25)return{signal:'WAIT',rsi:null,trend:'—',score:0,reason:'Not enough verified candle data to calculate a signal.'};const c=d.closes,e9=ema(c,9),e21=ema(c,21),r=calcRsi(c),up=e9.at(-1)>e21.at(-1),trend=up?'BULLISH':'BEARISH';let signal='WAIT',score=50,reason='Indicators are mixed. Wait for a clearer setup.';if(up&&r!==null&&r>=50&&r<70){signal='BUY';score=70+Math.min(20,(r-50));reason='EMA 9 is above EMA 21 and RSI confirms positive momentum without being overbought.'}else if(!up&&r!==null&&r<=50&&r>30){signal='SELL';score=70+Math.min(20,(50-r));reason='EMA 9 is below EMA 21 and RSI confirms negative momentum.'}else if(r>=70)reason='RSI is elevated. Avoid chasing a potentially overbought move.';else if(r<=30)reason='RSI is low. Wait for reversal confirmation.';return{signal,rsi:r,trend,score:Math.round(score),reason,ema9:e9.at(-1),ema21:e21.at(-1)}}
+function agentConsensus(k){
+ const d=marketData[k];if(!d||d.source!=='BINANCE'||!d.closes||d.closes.length<35)return{signal:'WAIT',votes:[],buy:0,sell:0,wait:11,summary:'No verified live candles: agents abstain.'};
+ const c=d.closes,e9=ema(c,9),e21=ema(c,21),e12=ema(c,12),e26=ema(c,26),r=calcRsi(c),last=c.at(-1),prev5=c.at(-6),prev20=c.at(-21);
+ const bullish=e9.at(-1)>e21.at(-1),bearish=e9.at(-1)<e21.at(-1),macdUp=e12.at(-1)>e26.at(-1),mom5=last>prev5,mom20=last>prev20;
+ const raw=d.candles||[],tail=raw.slice(-10);let upVol=0,downVol=0;for(const x of tail){const o=Number(x[1]),cl=Number(x[4]),v=Number(x[5]);if(cl>=o)upVol+=v;else downVol+=v}const volUp=upVol>=downVol;
+ const trendUp=e21.at(-1)>e21.at(-6),trendDown=e21.at(-1)<e21.at(-6);
+ const votes=[
+  ['Market Scanner',bullish?'BUY':bearish?'SELL':'WAIT'],
+  ['Data Quality',d.closes.every(Number.isFinite)?(bullish?'BUY':bearish?'SELL':'WAIT'):'WAIT'],
+  ['Technical Analyst',(bullish&&r>=50&&r<70)?'BUY':(bearish&&r<=50&&r>30)?'SELL':'WAIT'],
+  ['News / Sentiment Proxy',(volUp&&mom5)?'BUY':(!volUp&&!mom5)?'SELL':'WAIT'],
+  ['Entry Analyst',(bullish&&last>e21.at(-1)&&r>=52&&r<68)?'BUY':(bearish&&last<e21.at(-1)&&r<=48&&r>32)?'SELL':'WAIT'],
+  ['Exit Analyst',(bullish&&r<68)?'BUY':(bearish&&r>32)?'SELL':'WAIT'],
+  ['Time Machine',(mom20&&mom5)?'BUY':(!mom20&&!mom5)?'SELL':'WAIT'],
+  ['Risk Manager',((Number($('stopPct').value)||1.5)/100)<=MAX_RISK?'BUY':'WAIT'],
+  ['Portfolio Manager',positions[k]?(bearish?'SELL':'WAIT'):(cash>=1&&tradesToday<DAILY_LIMIT?(bullish?'BUY':'WAIT'):'WAIT')],
+  ['Execution & Alerts',(!positions[k]&&tradesToday<DAILY_LIMIT&&cash>=1)?(bullish?'BUY':'WAIT'):(positions[k]&&bearish?'SELL':'WAIT')],
+  ['AI Research Analyst',(bullish&&macdUp&&mom5&&r>=52&&r<68)?'BUY':(bearish&&!macdUp&&!mom5&&r<=48&&r>32)?'SELL':'WAIT']
+ ];
+ const buy=votes.filter(x=>x[1]==='BUY').length,sell=votes.filter(x=>x[1]==='SELL').length,wait=11-buy-sell;
+ const signal=buy===11?'BUY':sell===11?'SELL':'WAIT';
+ return{signal,votes,buy,sell,wait,summary:`${buy}/11 BUY · ${sell}/11 SELL · ${wait}/11 WAIT. ${signal==='WAIT'?'No unanimous 11/11 consensus.': 'Unanimous 11/11 '+signal+' consensus.'}`};
+}
+function renderConsensus(k=selected()){const c=agentConsensus(k);$('consensusDetail').textContent=marketData[k]?.source==='BINANCE'?`${marketName(k)}: ${c.summary} Votes: ${c.votes.map(v=>v[0]+': '+v[1]).join(' | ')}`:`${marketName(k)}: 11 agents abstain because only verified live crypto candle data can be voted on.`;return c;}
+function renderChart(k){const c=marketData[k]?.closes||[];if(c.length<2){$('chart').innerHTML='<text x="12" y="76" fill="#9aabc1" font-size="13">No candle data available</text>';return}const min=Math.min(...c),max=Math.max(...c),pts=c.map((v,i)=>`${i/(c.length-1)*600},${140-(v-min)/(max-min||1)*125}`).join(' ');$('chart').innerHTML=`<polyline points="${pts}" fill="none" stroke="#36d6e7" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`}
+function renderAnalysis(){const k=selected(),d=marketData[k],a=analyze(k);$('signal').textContent=a.signal;$('signal').className='signal '+a.signal.toLowerCase();$('confidence').textContent=d?.source==='BINANCE'?'Rule score: '+a.score+'/100':'No verified live signal';$('reason').textContent=a.reason;$('rsi').textContent=a.rsi===null?'—':a.rsi.toFixed(1);$('rsiBar').style.width=(a.rsi===null?0:a.rsi)+'%';$('trend').textContent=a.trend;$('trend').className=a.trend==='BULLISH'?'positive':a.trend==='BEARISH'?'negative':'';$('signalSource').textContent=d?.source==='BINANCE'?'BINANCE CANDLES':'DEMO / NO LIVE SIGNAL'}
+function renderStats(){let value=0,un=0;for(const [k,p] of Object.entries(positions)){const px=currentPrice(k),v=p.qty*px;value+=v;un+=p.side==='LONG'?(v-p.cost-v*FEE):(0)}$('cash').textContent=money(cash);$('positionValue').textContent=money(value);$('positionMeta').textContent=Object.keys(positions).length+' open position(s)';$('unrealized').textContent=money(un);$('unrealized').className='big '+(un>=0?'positive':'negative');$('realized').textContent=money(realized);$('realized').className='big '+(realized>=0?'positive':'negative');$('dailyTrades').textContent=tradesToday+' / '+DAILY_LIMIT;renderPositions()}
+function renderPositions(){const rows=Object.entries(positions);$('positions').innerHTML=rows.length?rows.map(([k,p])=>{const px=currentPrice(k),v=p.qty*px,pl=v-p.cost-v*FEE;return `<tr><td>${marketName(k)}</td><td class="positive">${p.side}</td><td>${money(p.entry)}</td><td>${money(px)}</td><td>${money(v)}</td><td class="${pl>=0?'positive':'negative'}">${money(pl)}</td><td><button class="btn-sell small" data-close="${k}">Close</button></td></tr>`}).join(''):'<tr><td colspan="7" class="muted">No open positions.</td></tr>';document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closePosition(b.dataset.close))}
+function renderHistory(){ $('history').innerHTML=history.length?history.slice(0,50).map(x=>`<tr><td>${x.time}</td><td>${marketName(x.market)}</td><td class="${x.action==='BUY'?'positive':'negative'}">${x.action}</td><td>${money(x.amount)}</td><td>${money(x.price)}</td><td class="${x.pnl>=0?'positive':'negative'}">${money(x.pnl)}</td></tr>`).join(''):'<tr><td colspan="6" class="muted">No trades yet.</td></tr>' }
+function record(k,action,amount,price,pnl=0){const now=new Date();history.unshift({time:now.toLocaleString(),ts:now.toISOString(),market:k,action,amount,price,pnl});renderHistory();save()}
+function openPosition(k,amount,source='MANUAL'){
+ const d=marketData[k],p=currentPrice(k);if(!d||d.source!=='BINANCE'){setMsg('Only verified live Binance crypto markets can be traded in this paper build. Gold markets are demo-only.');return false}
+ if(positions[k]){setMsg('You already have an open position for '+marketName(k)+'. Close it first.');return false}
+ if(tradesToday>=DAILY_LIMIT){setMsg('Daily trade-entry limit reached: maximum '+DAILY_LIMIT+' entries per local day.');return false}
+ if(!Number.isFinite(amount)||amount<1){setMsg('Order amount must be at least $1.');return false}
+ if(amount>cash){setMsg('Insufficient virtual cash. Available: '+money(cash));return false}
+ const stopPct=Math.min(20,Math.max(0.1,Number($('stopPct').value)||1.5))/100;
+ const equity=cash+Object.entries(positions).reduce((sum,[key,pos])=>sum+pos.qty*currentPrice(key),0);
+ const plannedRisk=amount*stopPct;
+ if(plannedRisk>equity*MAX_RISK+1e-8){setMsg('Order blocked: planned stop-loss risk '+money(plannedRisk)+' exceeds 3% of account equity ('+money(equity*MAX_RISK)+'). Reduce order size or stop distance.');return false}
+ const fee=amount*FEE,invested=amount-fee;cash-=amount;tradesToday++;
+ positions[k]={side:'LONG',qty:invested/p,entry:p,cost:amount,opened:Date.now(),stop:p*(1-stopPct),target:p*(1+Number($('targetPct').value)/100),source,plannedRisk};
+ record(k,'BUY',amount,p,0);renderStats();save();setMsg(source+' paper BUY opened for '+marketName(k)+' at '+money(p)+'. Planned risk '+money(plannedRisk)+'. Daily entries '+tradesToday+'/'+DAILY_LIMIT+'.');return true;
+}
+function closePosition(k,why='MANUAL'){const pos=positions[k];if(!pos)return false;const p=currentPrice(k),gross=pos.qty*p,fee=gross*FEE,net=gross-fee,pnl=net-pos.cost;cash+=net;realized+=pnl;delete positions[k];record(k,'SELL',gross,p,pnl);renderStats();setMsg(why+' paper position closed for '+marketName(k)+'. Net P&L: '+money(pnl));save();return true}
+function manualBuy(){const amt=Number($('amount').value);openPosition(selected(),amt,'MANUAL')}
+function manualSell(){if(!positions[selected()]){setMsg('No open position for this market.');return}closePosition(selected(),'MANUAL')}
+function demoCandles(base,n=100){let p=base,out=[];for(let i=0;i<n;i++){p*=1+(Math.random()-.5)*.002;out.push(p)}return out}
+async function loadMarket(k=selected()){const a=assets[k];$('assetName').textContent=a.name;$('assetWarning').textContent=(k==='GOLD'||k==='XAUUSD')?'Demo reference only: GOLD and XAU/USD are the same underlying spot-gold concept here; live XAU/USD feed is not connected.':'';$('feedTag').textContent='LOADING…';$('priceMeta').textContent='Requesting public market data…';if(a.symbol){try{const base='https://api.binance.com/api/v3/';const [ticker,klines]=await Promise.all([fetch(base+'ticker/price?symbol='+a.symbol,{cache:'no-store'}),fetch(base+'klines?symbol='+a.symbol+'&interval='+$('timeframe').value+'&limit=250',{cache:'no-store'})]);if(!ticker.ok||!klines.ok)throw Error('Public market endpoint returned '+ticker.status+'/'+klines.status);const t=await ticker.json(),raw=await klines.json(),closes=raw.map(x=>Number(x[4])).filter(Number.isFinite),px=Number(t.price);if(!Number.isFinite(px)||closes.length<25)throw Error('Invalid market data');marketData[k]={price:px,closes,source:'BINANCE',updated:Date.now(),candles:raw};$('feedTag').textContent='BINANCE PUBLIC DATA';$('priceMeta').textContent='Live public ticker · '+$('timeframe').value+' candles · '+new Date().toLocaleTimeString();}catch(e){marketData[k]={price:a.demo,closes:[],source:'UNAVAILABLE',updated:Date.now()};$('feedTag').textContent='FEED UNAVAILABLE';$('priceMeta').textContent='Could not load Binance data. No live signal generated.';setMsg('Market feed unavailable for '+a.name+'. Check connection and refresh.')}}else{const closes=demoCandles(a.demo,100);marketData[k]={price:closes.at(-1),closes,source:'DEMO',updated:Date.now()};$('feedTag').textContent='DEMO REFERENCE';$('priceMeta').textContent='Synthetic demo price · not a live gold quote';}
+$('price').textContent=money(currentPrice(k));checkStops(k);renderChart(k);renderAnalysis();renderConsensus(k);renderStats();if(mode==='auto')autoDecision(k);}
+function checkStops(k){const pos=positions[k];if(!pos)return;const px=currentPrice(k);if(px<=pos.stop){closePosition(k,'STOP LOSS');return}if(px>=pos.target){closePosition(k,'TAKE PROFIT');return}}
+function autoDecision(k){
+ const d=marketData[k];if(!d||d.source!=='BINANCE')return;const c=agentConsensus(k),pos=positions[k],candle=d.candles?.at(-1)?.[0];
+ if(candle&&lastAutoCandle[k]===candle)return;lastAutoCandle[k]=candle;
+ if(pos){if(c.signal==='SELL')closePosition(k,'AUTO 11/11 CONSENSUS EXIT');return}
+ if(c.signal==='BUY'){
+  if(tradesToday>=DAILY_LIMIT){setMsg('Automatic BUY skipped: daily limit '+DAILY_LIMIT+'/'+DAILY_LIMIT+' reached.');return}
+  const stopPct=Math.min(20,Math.max(0.1,Number($('stopPct').value)||1.5))/100;
+  const equity=cash+Object.entries(positions).reduce((sum,[key,p])=>sum+p.qty*currentPrice(key),0);
+  const riskBudget=equity*MAX_RISK;const amount=Math.min(cash,riskBudget/stopPct);
+  if(amount>=1)openPosition(k,amount,'AUTO 11/11 CONSENSUS');else setMsg('Auto consensus BUY skipped: available cash is below $1.');
+ }
+}
+const SCAN_KEYS=['BTCUSDT','ETHUSDT','BNBUSDT','SOLUSDT','XRPUSDT'];let scanBusy=false,scanTimer=null;
+function scannerRender(){const rows=Object.keys(assets).map(k=>{const d=marketData[k],a=analyze(k),c=agentConsensus(k),isGold=(k==='GOLD'||k==='XAUUSD'),live=d?.source==='BINANCE'&&!isGold,demo=isGold||d?.source==='DEMO',signal=live?c.signal:(demo?'DEMO ONLY':'NO DATA'),price=Number.isFinite(d?.price)?d.price:(isGold?assets[k].demo:null),votes=live?`${c.buy}/11 BUY · ${c.sell}/11 SELL`:'—';return `<tr><td><b>${marketName(k)}</b></td><td>${Number.isFinite(price)?money(price):'—'}</td><td>${live?'<span class=positive>LIVE</span>':demo?'<span class=negative>DEMO</span>':'<span class=negative>UNAVAILABLE</span>'}</td><td class="${signal==='BUY'?'positive':signal==='SELL'?'negative':'muted'}"><b>${signal}</b></td><td>${live&&a.rsi!==null?a.rsi.toFixed(1):'—'}</td><td>${live?a.trend:'—'}</td><td>${live?a.score+'/100':'—'}</td><td>${votes}</td><td><button class="btn-alt small" data-market="${k}">Open</button></td></tr>`}).join('');$('scannerRows').innerHTML=rows;document.querySelectorAll('[data-market]').forEach(b=>b.onclick=()=>{$('asset').value=b.dataset.market;loadMarket(b.dataset.market);window.scrollTo({top:0,behavior:'smooth'})});renderConsensus();}
+async function scanOne(k){const a=assets[k],base='https://api.binance.com/api/v3/';let lastError='Feed unavailable';for(const host of ['https://api.binance.com/api/v3/','https://api1.binance.com/api/v3/']){try{const [ticker,klines]=await Promise.all([fetch(host+'ticker/price?symbol='+a.symbol,{cache:'no-store'}),fetch(host+'klines?symbol='+a.symbol+'&interval='+$('timeframe').value+'&limit=250',{cache:'no-store'})]);if(!ticker.ok||!klines.ok)throw Error('HTTP '+ticker.status+'/'+klines.status);const t=await ticker.json(),raw=await klines.json(),closes=raw.map(x=>Number(x[4])).filter(Number.isFinite),px=Number(t.price);if(!Number.isFinite(px)||closes.length<25)throw Error('Invalid market response');marketData[k]={price:px,closes,source:'BINANCE',updated:Date.now(),candles:raw};return}catch(e){lastError=e.message}}marketData[k]={price:null,closes:[],source:'UNAVAILABLE',updated:Date.now(),error:lastError};}
+async function scanAllMarkets(){if(scanBusy)return;scanBusy=true;$('scanStatus').textContent='SCANNING…';try{await Promise.all(SCAN_KEYS.map(scanOne));for(const k of SCAN_KEYS){checkStops(k);if(mode==='auto')autoDecision(k)}const selectedKey=selected();if(marketData[selectedKey]?.source==='BINANCE'){$('price').textContent=money(currentPrice(selectedKey));$('priceMeta').textContent='Live public ticker · '+$('timeframe').value+' candles · '+new Date().toLocaleTimeString();renderChart(selectedKey);renderAnalysis();renderConsensus(selectedKey);renderStats()}scannerRender();const ok=SCAN_KEYS.filter(k=>marketData[k]?.source==='BINANCE').length;$('scanStatus').textContent=ok===SCAN_KEYS.length?'ALL 5 CRYPTO FEEDS LIVE':ok+' / 5 CRYPTO FEEDS LIVE';$('lastScan').textContent='Last scan: '+new Date().toLocaleTimeString();$('scannerNote').textContent=mode==='auto'?'Continuous scan every 30 seconds. Auto paper execution requires unanimous 11/11 local rule votes; maximum 5 entries per local day.':'Continuous scan every 30 seconds. Manual mode selected; auto paper execution is OFF. 11/11 unanimous votes required.';}catch(e){$('scanStatus').textContent='SCAN ERROR';$('scannerNote').textContent='Scanner error: '+e.message}finally{scanBusy=false}}
+function startContinuousScanner(){if(scanTimer)clearInterval(scanTimer);scanAllMarkets();scanTimer=setInterval(scanAllMarkets,30000)}
+$('scanNow').onclick=scanAllMarkets;
+function setMode(m){mode=m;$('manualMode').classList.toggle('btn-active',m==='manual');$('autoMode').classList.toggle('btn-active',m==='auto');$('modeInfo').textContent=m==='manual'?'Manual mode: continuous scanner runs, but you decide when to open and close paper trades.':'Automatic paper mode: scanner evaluates five live crypto markets every 30 seconds. It trades only on unanimous 11/11 local rule votes, up to 5 entries per local day. GOLD/XAUUSD demo markets are excluded.';if(m==='auto')scanAllMarkets();setMsg(m==='auto'?'Automatic paper mode enabled for all live crypto markets.':'Manual paper mode enabled; continuous scanning remains on.');scannerRender();}
+$('buy').onclick=manualBuy;$('sell').onclick=manualSell;$('refresh').onclick=()=>loadMarket();$('asset').onchange=()=>loadMarket();$('timeframe').onchange=()=>loadMarket();$('manualMode').onclick=()=>setMode('manual');$('autoMode').onclick=()=>setMode('auto');
+$('reset').onclick=()=>{if(!confirm('Reset the paper account to $100 and delete all open positions and history?'))return;cash=START;realized=0;positions={};history=[];tradesToday=0;dailyKey=new Date().toLocaleDateString('en-CA');save();renderStats();renderHistory();setMsg('Paper account reset to $100.');};
+$('backtest').onclick=()=>{const k=selected(),d=marketData[k],n=Number($('candleCount').value);if(!d||!d.closes||d.closes.length<30){$('backtestMeta').textContent='Not enough candles available. Refresh market data first.';return}const arr=d.closes.slice(-n),e9=ema(arr,9),e21=ema(arr,21);let wallet=100,qty=0,entry=0,events=0,wins=0;for(let i=22;i<arr.length;i++){const crossUp=e9[i]>e21[i]&&e9[i-1]<=e21[i-1],crossDown=e9[i]<e21[i]&&e9[i-1]>=e21[i-1];if(crossUp&&wallet>0){qty=(wallet*(1-FEE))/arr[i];entry=arr[i];wallet=0;events++}else if(crossDown&&qty>0){const proceeds=qty*arr[i]*(1-FEE);if(proceeds>qty*entry)wins++;wallet=proceeds;qty=0;events++}}const final=wallet+qty*arr.at(-1)*(1-FEE),ret=final-100;$('backtestResult').textContent=money(final);$('backtestResult').className='big '+(ret>=0?'positive':'negative');$('backtestMeta').textContent=`${ret>=0?'+':''}${money(ret)} net result · ${events} order events · ${d.source==='BINANCE'?'Binance historical candles':'synthetic demo candles'} · fees estimated at 0.10% per side. This is not a forecast.`};
+function runPhase5Backtest(){
+ const k=$('p5Market').value,d=marketData[k];
+ const riskPct=Number($('p5Risk').value),stopPct=Number($('p5Stop').value),targetPct=Number($('p5Target').value);
+ const fail=(m)=>{$('p5Note').textContent=m};
+ if(!d||d.source!=='BINANCE'||!Array.isArray(d.closes)||d.closes.length<40){fail('Verified Binance candle data is required. Select a crypto market and refresh/scan the market first.');return}
+ if(!(riskPct>0&&riskPct<=3&&stopPct>0&&targetPct>0)){fail('Invalid settings. Risk must be greater than 0 and no more than 3%; stop and target must be positive.');return}
+ const c=d.closes.filter(Number.isFinite),e9=ema(c,9),e21=ema(c,21);let equity=100,peak=100,maxDD=0,pos=null,trades=[],grossWin=0,grossLoss=0;
+ // Signals are evaluated using candle i; simulated entry is at candle i+1 close.
+ for(let i=25;i<c.length-1;i++){
+  if(pos){const px=c[i],stopHit=px<=pos.stop,targetHit=px>=pos.target,reverse=e9[i]<e21[i]&&e9[i-1]>=e21[i-1],timed=i-pos.entryIndex>=30;
+   if(stopHit||targetHit||reverse||timed){const exit=px,proceeds=pos.qty*exit*(1-FEE),pnl=proceeds-pos.notional;equity+=pnl;trades.push(pnl);if(pnl>0)grossWin+=pnl;else grossLoss+=Math.abs(pnl);pos=null;peak=Math.max(peak,equity);maxDD=Math.max(maxDD,(peak-equity)/peak*100)}
+  }
+  if(!pos){const r=calcRsi(c.slice(0,i+1)),bull=e9[i]>e21[i]&&e9[i-1]<=e21[i-1]&&r!==null&&r>=50&&r<70;
+   if(bull&&equity>1){const entry=c[i+1],stop=entry*(1-stopPct/100),target=entry*(1+targetPct/100),riskBudget=equity*riskPct/100,notional=Math.min(equity,riskBudget/(stopPct/100)),qty=(notional*(1-FEE))/entry;pos={entry,entryIndex:i+1,stop,target,qty,notional};}
+  }
+ }
+ if(pos){const exit=c[c.length-1],pnl=pos.qty*exit*(1-FEE)-pos.notional;equity+=pnl;trades.push(pnl);if(pnl>0)grossWin+=pnl;else grossLoss+=Math.abs(pnl);peak=Math.max(peak,equity);maxDD=Math.max(maxDD,(peak-equity)/peak*100)}
+ const wins=trades.filter(x=>x>0).length,losses=trades.length-wins,winRate=trades.length?wins/trades.length*100:0,pf=grossLoss?grossWin/grossLoss:(grossWin?Infinity:0),expectancy=trades.length?trades.reduce((a,b)=>a+b,0)/trades.length:0;
+ $('p5Equity').textContent=money(equity);$('p5Equity').className='big '+(equity>=100?'positive':'negative');$('p5WinRate').textContent=winRate.toFixed(1)+'%';$('p5PF').textContent=pf===Infinity?'∞':pf.toFixed(2);$('p5DD').textContent=maxDD.toFixed(2)+'%';$('p5Trades').textContent=`Trades: ${trades.length} · Wins: ${wins} · Losses: ${losses}`;$('p5Expectancy').textContent='Avg P&L / trade: '+money(expectancy);
+ $('p5Note').textContent=`${marketName(k)} · ${c.length} verified Binance closes · starting equity $100 · risk ${riskPct.toFixed(1)}% of equity per trade (position capped at equity) · stop ${stopPct}% · target ${targetPct}% · estimated fees 0.10% per side. Only ${trades.length} trades were generated by this strategy; it does not force 100 trades. Results exclude spread, slippage and funding and are not a forecast.`;
+}
+$('p5Run').onclick=runPhase5Backtest;
+$('p5Market').onchange=()=>{const k=$('p5Market').value;if(!marketData[k]||marketData[k].source!=='BINANCE')scanOne(k).then(()=>{if(marketData[k]?.source==='BINANCE')$('p5Note').textContent=marketName(k)+' historical candles loaded. Run the test.';else $('p5Note').textContent='Could not load verified Binance data for '+marketName(k)+'.'});};
+// Phase 6: independent multi-market historical validation. Does not touch the live paper wallet.
+const P6_KEYS=['BTCUSDT','ETHUSDT','BNBUSDT','SOLUSDT','XRPUSDT'];
+const P6_NAMES={BTCUSDT:'BTC / USDT',ETHUSDT:'ETH / USDT',BNBUSDT:'BNB / USDT',SOLUSDT:'SOL / USDT',XRPUSDT:'XRP / USDT'};
+const p6Money=v=>'$'+Number(v||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+async function p6Fetch(symbol,interval,limit){
+ let last='Unknown network error';
+ for(const host of ['https://api.binance.com/api/v3/','https://api1.binance.com/api/v3/','https://api2.binance.com/api/v3/']){
+  try{const u=host+'klines?symbol='+symbol+'&interval='+interval+'&limit='+limit;const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.json();if(!Array.isArray(raw)||raw.length<40)throw Error('Insufficient candle data');
+   const candles=raw.map(x=>({t:Number(x[0]),o:Number(x[1]),h:Number(x[2]),l:Number(x[3]),c:Number(x[4]),v:Number(x[5])})).filter(x=>[x.o,x.h,x.l,x.c,x.v].every(Number.isFinite)&&x.o>0&&x.h>0&&x.l>0&&x.c>0);
+   if(candles.length<40)throw Error('Invalid candle values');return candles;
+  }catch(e){last=e.message}
+ }
+ throw Error(last);
+}
+function p6Sim(candles,opt){
+ const start=100,fee=FEE,slip=opt.slip/10000,closes=candles.map(x=>x.c),e9=ema(closes,9),e21=ema(closes,21);
+ let equity=start,peak=start,maxDD=0,pos=null,all=[],oos=[],split=Math.floor(candles.length*.7),grossWin=0,grossLoss=0;
+ function closeAt(px,reason,index){
+  // adverse slippage on exit, then exit fee
+  const exit=px*(1-slip),proceeds=pos.qty*exit*(1-fee),pnl=proceeds-pos.notional;
+  equity+=pnl;const tr={pnl,reason,index};all.push(tr);if(index>=split)oos.push(tr);
+  if(pnl>0)grossWin+=pnl;else grossLoss+=Math.abs(pnl);pos=null;peak=Math.max(peak,equity);maxDD=Math.max(maxDD,(peak-equity)/peak*100);
+ }
+ for(let i=25;i<candles.length-1;i++){
+  const bar=candles[i];
+  if(pos){
+   // Conservative OHLC handling: if stop and target are both touched in one candle, assume stop first.
+   const stopHit=bar.l<=pos.stop,targetHit=bar.h>=pos.target;
+   if(stopHit)closeAt(pos.stop,'STOP',i);else if(targetHit)closeAt(pos.target,'TARGET',i);
+   else if(i-pos.entryIndex>=30)closeAt(bar.c,'TIME',i);
+   else if(e9[i]<e21[i]&&e9[i-1]>=e21[i-1])closeAt(bar.c,'REVERSE',i);
+  }
+  if(!pos){
+   const r=calcRsi(closes.slice(0,i+1));const bull=e9[i]>e21[i]&&e9[i-1]<=e21[i-1]&&r!==null&&r>=50&&r<70;
+   if(bull&&equity>1){
+    const entry=candles[i+1].o*(1+slip),stop=entry*(1-opt.stop/100),target=entry*(1+opt.target/100),riskBudget=equity*opt.risk/100;
+    const notional=Math.min(equity,riskBudget/(opt.stop/100));const qty=notional*(1-fee)/entry;
+    if(notional>0&&qty>0)pos={entry,entryIndex:i+1,stop,target,qty,notional};
+   }
+  }
+ }
+ if(pos)closeAt(candles.at(-1).c,'END',candles.length-1);
+ const wins=all.filter(x=>x.pnl>0).length,losses=all.length-wins,gw=all.filter(x=>x.pnl>0).reduce((a,x)=>a+x.pnl,0),gl=all.filter(x=>x.pnl<0).reduce((a,x)=>a+Math.abs(x.pnl),0);
+ const oosNet=oos.reduce((a,x)=>a+x.pnl,0);
+ return {candles:candles.length,trades:all.length,wins,losses,winRate:all.length?wins/all.length*100:0,pf:gl?gw/gl:(gw?Infinity:0),dd:maxDD,equity,net:equity-start,oosTrades:oos.length,oosNet,all};
+}
+function p6Render(results,opt){
+ const rows=results.map(r=>`<tr><td><b>${P6_NAMES[r.key]}</b></td><td>${r.candles??'—'}</td><td>${r.trades??'—'}</td><td>${r.trades===undefined?'—':r.winRate.toFixed(1)+'%'}</td><td>${r.trades===undefined?'—':(r.pf===Infinity?'∞':r.pf.toFixed(2))}</td><td>${r.trades===undefined?'—':r.dd.toFixed(2)+'%'}</td><td class="${r.equity>=100?'positive':'negative'}">${r.equity===undefined?'—':p6Money(r.equity)}</td><td class="${r.net>=0?'positive':'negative'}">${r.net===undefined?'—':(r.net>=0?'+':'')+p6Money(r.net)}</td><td class="${r.oosNet>=0?'positive':'negative'}">${r.oosNet===undefined?'—':(r.oosNet>=0?'+':'')+p6Money(r.oosNet)} <span class="muted">(${r.oosTrades??0})</span></td><td>${r.error?'<span class="negative">Unavailable</span>':'<span class="positive">Binance</span>'}</td></tr>`).join('');
+ $('p6Rows').innerHTML=rows||'<tr><td colspan="10">No results.</td></tr>';
+ const good=results.filter(x=>Number.isFinite(x.equity));const combined=good.reduce((a,x)=>a+x.equity,0),net=good.reduce((a,x)=>a+x.net,0),trades=good.reduce((a,x)=>a+x.trades,0),winners=good.filter(x=>x.net>0).length;
+ $('p6Combined').textContent=good.length? p6Money(combined):'—';$('p6Net').textContent=good.length?(net>=0?'+':'')+p6Money(net):'—';$('p6Net').className='big '+(net>=0?'positive':'negative');$('p6TotalTrades').textContent=good.length?trades:'—';$('p6Winners').textContent=good.length?winners+'/5':'—';
+ $('p6Note').textContent=`Five independent $100 backtests; combined initial research capital $${(good.length*100).toFixed(2)}. ${good.length}/5 markets returned verified data. Settings: ${opt.count} candles requested, ${opt.timeframe}, risk ${opt.risk}%, SL ${opt.stop}%, TP ${opt.target}%, fee 0.10% per side, slippage ${opt.slip} bps per side. Final 30% of the candle history is reported separately as out-of-sample. A small or zero trade count is a valid result; no trades are fabricated. This does not change the live paper wallet.`;
+}
+async function runPhase6(){
+ const opt={timeframe:$('p6Timeframe').value,count:Number($('p6Candles').value),risk:Number($('p6Risk').value),stop:Number($('p6Stop').value),target:Number($('p6Target').value),slip:Number($('p6Slip').value)};
+ if(!(opt.risk>0&&opt.risk<=3&&opt.stop>0&&opt.target>0&&opt.slip>=0&&opt.slip<=100)){ $('p6Status').textContent='Invalid settings. Risk must be 0–3%, SL/TP positive, slippage 0–100 bps.';return; }
+ $('p6Run').disabled=true;$('p6Status').textContent='Downloading verified Binance candles for five markets…';
+ const results=[];
+ for(const key of P6_KEYS){
+  $('p6Status').textContent='Fetching '+P6_NAMES[key]+'…';
+  try{const candles=await p6Fetch(key,opt.timeframe,opt.count);const result=p6Sim(candles,opt);results.push({key,...result});}
+  catch(e){results.push({key,error:e.message});}
+  p6Render(results,opt);
+ }
+ localStorage.setItem('aiTraderPhase6Report',JSON.stringify({savedAt:new Date().toISOString(),opt,results}));
+ $('p6Status').textContent='Completed · '+results.filter(x=>!x.error).length+'/5 markets · saved in this browser';$('p6Run').disabled=false;
+}
+$('p6Run').onclick=runPhase6;
+$('p6Clear').onclick=()=>{localStorage.removeItem('aiTraderPhase6Report');$('p6Rows').innerHTML='<tr><td colspan="10" class="muted">Saved report cleared. Run all five markets to create a new report.</td></tr>';['p6Combined','p6Net','p6TotalTrades','p6Winners'].forEach(id=>$(id).textContent='—');$('p6Status').textContent='Saved Phase 6 report cleared.'};
+try{const saved=JSON.parse(localStorage.getItem('aiTraderPhase6Report')||'null');if(saved?.results){p6Render(saved.results,saved.opt);$('p6Status').textContent='Previous report restored · '+new Date(saved.savedAt).toLocaleString();}}catch(e){}
+// Phase 7: small-grid parameter selection with chronological train/validation/test splits.
+function p7RunSegment(candles,from,to,par,opt){
+ const closes=candles.map(x=>x.c),fast=ema(closes,par.fast),slow=ema(closes,par.slow),fee=FEE,slip=opt.slip/10000;
+ let equity=100,peak=100,dd=0,pos=null,trades=[];const begin=Math.max(from,par.slow+2);
+ function close(px,idx,why){const out=px*(1-slip),pnl=pos.qty*out*(1-fee)-pos.notional;equity+=pnl;trades.push({pnl,idx,why});peak=Math.max(peak,equity);dd=Math.max(dd,(peak-equity)/peak*100);pos=null;}
+ for(let i=begin;i<to-1;i++){
+  const b=candles[i];
+  if(pos){const sh=b.l<=pos.stop,th=b.h>=pos.target;if(sh)close(pos.stop,i,'SL');else if(th)close(pos.target,i,'TP');else if(i-pos.entryIndex>=30)close(b.c,i,'TIME');else if(fast[i]<slow[i]&&fast[i-1]>=slow[i-1])close(b.c,i,'REV');}
+  if(!pos){const r=calcRsi(closes.slice(0,i+1));const cross=fast[i]>slow[i]&&fast[i-1]<=slow[i-1];if(cross&&r!==null&&r>=par.rsiMin&&r<=par.rsiMax&&equity>1){const entry=candles[i+1].o*(1+slip),notional=Math.min(equity,equity*(opt.risk/100)/(opt.stop/100)),qty=notional*(1-fee)/entry;if(notional>0&&qty>0)pos={entryIndex:i+1,notional,qty,stop:entry*(1-opt.stop/100),target:entry*(1+opt.target/100)};}}
+ }
+ if(pos&&to>from)close(candles[to-1].c,to-1,'END');
+ const win=trades.filter(t=>t.pnl>0),loss=trades.filter(t=>t.pnl<0),gw=win.reduce((a,t)=>a+t.pnl,0),gl=loss.reduce((a,t)=>a+Math.abs(t.pnl),0);
+ return {net:equity-100,equity,trades:trades.length,pf:gl?gw/gl:(gw?Infinity:0),dd,winRate:trades.length?win.length/trades.length*100:0};
+}
+function p7Optimize(candles,opt){
+ const n=candles.length,a=Math.floor(n*.6),b=Math.floor(n*.8),grid=[];
+ for(const fast of [8,9,12])for(const slow of [21,26,34])if(fast<slow)for(const rsiMin of [45,50])for(const rsiMax of [65,70])grid.push({fast,slow,rsiMin,rsiMax});
+ let candidates=grid.map(par=>({par,train:p7RunSegment(candles,0,a,par,opt)})).filter(x=>x.train.trades>=5&&Number.isFinite(x.train.net));
+ if(!candidates.length)return {insufficient:true,grid:grid.length,trainTrades:Math.max(0,...grid.map(par=>p7RunSegment(candles,0,a,par,opt).trades))};
+ candidates.sort((x,y)=>y.train.net-x.train.net);const best=candidates[0],validation=p7RunSegment(candles,a,b,best.par,opt),test=p7RunSegment(candles,b,n,best.par,opt);
+ const assess=test.trades<3?'LOW TEST SAMPLE':test.net>0&&test.pf>1?'POSITIVE TEST (NOT PROOF)':'NOT VALIDATED';
+ return {par:best.par,train:best.train,validation,test,eligible:candidates.length,grid:grid.length,assessment:assess};
+}
+function p7Render(results,opt){
+ $('p7Rows').innerHTML=results.map(r=>{if(r.error)return `<tr><td><b>${P6_NAMES[r.key]}</b></td><td colspan="9" class="negative">Feed unavailable: ${r.error}</td></tr>`;if(r.insufficient)return `<tr><td><b>${P6_NAMES[r.key]}</b></td><td colspan="9" class="negative">Insufficient training trades — max ${r.trainTrades}; no parameters selected.</td></tr>`;const f=v=>(v>=0?'+':'')+p6Money(v);return `<tr><td><b>${P6_NAMES[r.key]}</b></td><td>EMA ${r.par.fast}/${r.par.slow}</td><td>${r.par.rsiMin}–${r.par.rsiMax}</td><td class="${r.train.net>=0?'positive':'negative'}">${f(r.train.net)} (${r.train.trades})</td><td class="${r.validation.net>=0?'positive':'negative'}">${f(r.validation.net)} (${r.validation.trades})</td><td class="${r.test.net>=0?'positive':'negative'}">${f(r.test.net)}</td><td>${r.test.trades}</td><td>${r.test.pf===Infinity?'∞':r.test.pf.toFixed(2)}</td><td>${r.test.dd.toFixed(2)}%</td><td class="${r.test.net>0&&r.test.pf>1&&r.test.trades>=3?'positive':'negative'}">${r.assessment}</td></tr>`}).join('');
+ const valid=results.filter(r=>r.test&&!r.error),positive=valid.filter(r=>r.test.net>0&&r.test.pf>1&&r.test.trades>=3).length;
+ $('p7Note').textContent=`${valid.length}/5 markets produced a selected strategy. ${positive} passed the simple positive-test screen. Settings: ${opt.count} candles, ${opt.timeframe}, risk ${opt.risk}%, SL ${opt.stop}%, TP ${opt.target}%, estimated fee 0.10% per side, slippage ${opt.slip} bps per side. Grid: EMA fast 8/9/12, slow 21/26/34, RSI lower 45/50 and upper 65/70. The best training candidate was frozen before validation and final test. Small samples and historical data do not establish a durable edge.`;
+}
+async function runPhase7(){
+ const opt={timeframe:$('p7Timeframe').value,count:Number($('p7Candles').value),risk:Number($('p7Risk').value),stop:Number($('p7Stop').value),target:Number($('p7Target').value),slip:Number($('p7Slip').value)};
+ if(!(opt.risk>0&&opt.risk<=3&&opt.stop>=.2&&opt.target>=.2&&opt.slip>=0&&opt.slip<=100)){$('p7Status').textContent='Invalid settings. Risk max 3%; SL/TP positive; slippage 0–100 bps.';return;}
+ $('p7Run').disabled=true;const results=[];
+ for(const key of P6_KEYS){$('p7Status').textContent='Optimizing '+P6_NAMES[key]+'…';try{const candles=await p6Fetch(key,opt.timeframe,opt.count);results.push({key,...p7Optimize(candles,opt)});}catch(e){results.push({key,error:e.message});}p7Render(results,opt);}
+ localStorage.setItem('aiTraderPhase7Report',JSON.stringify({savedAt:new Date().toISOString(),opt,results}));$('p7Status').textContent='Completed · '+results.filter(r=>!r.error).length+'/5 markets · saved in this browser';$('p7Run').disabled=false;
+}
+$('p7Run').onclick=runPhase7;
+$('p7Clear').onclick=()=>{localStorage.removeItem('aiTraderPhase7Report');$('p7Rows').innerHTML='<tr><td colspan="10" class="muted">Saved Phase 7 report cleared. Run optimization to create a new report.</td></tr>';$('p7Status').textContent='Saved Phase 7 report cleared.';};
+try{const saved7=JSON.parse(localStorage.getItem('aiTraderPhase7Report')||'null');if(saved7?.results){p7Render(saved7.results,saved7.opt);$('p7Status').textContent='Previous Phase 7 report restored · '+new Date(saved7.savedAt).toLocaleString();}}catch(e){}
+
+// Phase 8: fixed strategy-family comparison with chronological train/validation/test splits.
+function p8Indicators(c){
+ const cl=c.map(x=>x.c),fast=ema(cl,12),slow=ema(cl,26),macd=fast.map((v,i)=>v-slow[i]),sig=ema(macd,9);
+ const tr=[],plus=[],minus=[];
+ for(let i=0;i<c.length;i++){
+  if(i===0){tr.push(c[i].h-c[i].l);plus.push(0);minus.push(0);continue;}
+  const up=c[i].h-c[i-1].h,down=c[i-1].l-c[i].l;
+  plus.push(up>down&&up>0?up:0);minus.push(down>up&&down>0?down:0);
+  tr.push(Math.max(c[i].h-c[i].l,Math.abs(c[i].h-c[i-1].c),Math.abs(c[i].l-c[i-1].c)));
+ }
+ const dx=Array(c.length).fill(null),adx=Array(c.length).fill(null),period=14;
+ for(let i=period;i<c.length;i++){
+  let sumTR=0,sumP=0,sumM=0;
+  for(let j=i-period+1;j<=i;j++){sumTR+=tr[j];sumP+=plus[j];sumM+=minus[j];}
+  if(sumTR>0){const p=100*sumP/sumTR,m=100*sumM/sumTR;dx[i]=100*Math.abs(p-m)/Math.max(p+m,1e-9);}
+ }
+ for(let i=period*2-1;i<c.length;i++){let total=0,ok=true;for(let j=i-period+1;j<=i;j++){if(dx[j]===null){ok=false;break;}total+=dx[j];}if(ok)adx[i]=total/period;}
+ const volAvg=Array(c.length).fill(null);
+ for(let i=19;i<c.length;i++){let z=0;for(let j=i-19;j<=i;j++)z+=Number(c[j].v||0);volAvg[i]=z/20;}
+ return {cl,fast,slow,macd,sig,adx,volAvg};
+}
+const P8_STRATS=[
+ {id:'base',name:'EMA + RSI',desc:'EMA 12/26 crossover + RSI 45–70'},
+ {id:'macd',name:'EMA + RSI + MACD',desc:'Baseline + MACD above signal'},
+ {id:'adx',name:'EMA + RSI + ADX',desc:'Baseline + ADX >= 20'},
+ {id:'full',name:'MACD + ADX + Volume',desc:'EMA/RSI + MACD + ADX >= 20 + volume >= 20-bar average'}
+];
+function p8RunSegment(c,from,to,strategy,opt){
+ const ind=p8Indicators(c),slip=opt.slip/10000;let eq=100,peak=100,dd=0,pos=null,tr=[];
+ function close(px,i,why){const exit=px*(1-slip),pnl=pos.qty*exit*(1-FEE)-pos.notional;eq+=pnl;tr.push({pnl,i,why});peak=Math.max(peak,eq);dd=Math.max(dd,(peak-eq)/Math.max(peak,1e-9)*100);pos=null;}
+ const begin=Math.max(from,40);
+ for(let i=begin;i<to-1;i++){
+  const b=c[i];
+  if(pos){const hitSL=b.l<=pos.stop,hitTP=b.h>=pos.target;if(hitSL)close(pos.stop,i,'SL');else if(hitTP)close(pos.target,i,'TP');else if(i-pos.entry>=48)close(b.c,i,'TIME');else if(ind.fast[i]<ind.slow[i]&&ind.fast[i-1]>=ind.slow[i-1])close(b.c,i,'REV');}
+  if(!pos){const r=calcRsi(ind.cl.slice(0,i+1));const cross=ind.fast[i]>ind.slow[i]&&ind.fast[i-1]<=ind.slow[i-1];
+   let ok=cross&&r!==null&&r>=45&&r<=70;
+   if(strategy==='macd'||strategy==='full')ok=ok&&ind.macd[i]>ind.sig[i];
+   if(strategy==='adx'||strategy==='full')ok=ok&&ind.adx[i]!==null&&ind.adx[i]>=20;
+   if(strategy==='full')ok=ok&&ind.volAvg[i]!==null&&Number(b.v||0)>=ind.volAvg[i];
+   if(ok&&eq>1){const entry=c[i+1].o*(1+slip),notional=Math.min(eq,eq*(opt.risk/100)/(opt.stop/100)),qty=notional*(1-FEE)/entry;if(notional>0&&qty>0)pos={entry:i+1,notional,qty,stop:entry*(1-opt.stop/100),target:entry*(1+opt.target/100)};}
+  }
+ }
+ if(pos&&to>from)close(c[to-1].c,to-1,'END');
+ const wins=tr.filter(x=>x.pnl>0),loss=tr.filter(x=>x.pnl<0),gw=wins.reduce((a,x)=>a+x.pnl,0),gl=loss.reduce((a,x)=>a+Math.abs(x.pnl),0);
+ return {net:eq-100,equity:eq,trades:tr.length,pf:gl?gw/gl:(gw?Infinity:0),dd,winRate:tr.length?wins.length/tr.length*100:0};
+}
+function p8Research(c,opt){
+ const n=c.length,a=Math.floor(n*.6),b=Math.floor(n*.8);if(n<200)return {insufficient:true,reason:'At least 200 valid candles required.'};
+ const candidates=P8_STRATS.map(st=>({strategy:st,train:p8RunSegment(c,0,a,st.id,opt)})).filter(x=>x.train.trades>=5&&Number.isFinite(x.train.net));
+ if(!candidates.length)return {insufficient:true,reason:'No strategy produced at least 5 training trades.',maxTrain:Math.max(...P8_STRATS.map(st=>p8RunSegment(c,0,a,st.id,opt).trades))};
+ candidates.sort((x,y)=>y.train.net-x.train.net);const best=candidates[0],validation=p8RunSegment(c,a,b,best.strategy.id,opt),test=p8RunSegment(c,b,n,best.strategy.id,opt);
+ const passed=test.trades>=10&&validation.net>0&&test.net>0&&test.pf>1&&test.dd<10;
+ const assessment=passed?'RESEARCH PASS · NOT PROOF':test.trades<10?'INSUFFICIENT TEST SAMPLE':'NOT VALIDATED';
+ return {strategy:best.strategy,train:best.train,validation,test,eligible:candidates.length,passed,assessment};
+}
+function p8Render(results,opt){
+ $('p8Rows').innerHTML=results.map(r=>{if(r.error)return `<tr><td><b>${P6_NAMES[r.key]}</b></td><td colspan="7" class="negative">Feed unavailable: ${r.error}</td></tr>`;if(r.insufficient)return `<tr><td><b>${P6_NAMES[r.key]}</b></td><td colspan="7" class="negative">${r.reason} ${r.maxTrain===undefined?'':'Maximum training trades: '+r.maxTrain}</td></tr>`;const f=x=>(x>=0?'+':'')+p6Money(x);return `<tr><td><b>${P6_NAMES[r.key]}</b></td><td>${r.strategy.name}</td><td class="${r.train.net>=0?'positive':'negative'}">${f(r.train.net)} / ${r.train.trades}</td><td class="${r.validation.net>=0?'positive':'negative'}">${f(r.validation.net)} / ${r.validation.trades}</td><td class="${r.test.net>=0?'positive':'negative'}">${f(r.test.net)} / ${r.test.trades}</td><td>${r.test.pf===Infinity?'∞':r.test.pf.toFixed(2)}</td><td>${r.test.dd.toFixed(2)}%</td><td class="${r.passed?'positive':'negative'}">${r.assessment}</td></tr>`}).join('');
+ const valid=results.filter(x=>x.test),passes=valid.filter(x=>x.passed).length;
+ $('p8Note').textContent=`${valid.length}/5 markets returned a selected strategy; ${passes}/5 met the strict research screen. Settings: ${opt.count} candles, ${opt.timeframe}, risk ${opt.risk}%, SL ${opt.stop}%, TP ${opt.target}%, fee 0.10% per side, slippage ${opt.slip} bps per side. Four fixed strategy families compared. Selection used training data only; validation and test were not used to choose the winner. Even a pass is not proof of a durable edge. Research does not touch the paper wallet.`;
+}
+async function runPhase8(){
+ const opt={timeframe:$('p8Timeframe').value,count:Number($('p8Candles').value),risk:Number($('p8Risk').value),stop:Number($('p8Stop').value),target:Number($('p8Target').value),slip:Number($('p8Slip').value)};
+ if(!(opt.risk>0&&opt.risk<=1&&opt.stop>=.2&&opt.target>=.2&&opt.slip>=0&&opt.slip<=100)){$('p8Status').textContent='Invalid settings. Risk max 1%; SL/TP positive; slippage 0–100 bps.';return;}
+ $('p8Run').disabled=true;const results=[];
+ try{for(const key of P6_KEYS){$('p8Status').textContent='Researching '+P6_NAMES[key]+'…';try{const candles=await p6Fetch(key,opt.timeframe,opt.count);results.push({key,...p8Research(candles,opt)});}catch(e){results.push({key,error:e.message});}p8Render(results,opt);}}
+ finally{$('p8Run').disabled=false;}
+ localStorage.setItem('aiTraderPhase8Report',JSON.stringify({savedAt:new Date().toISOString(),opt,results}));$('p8Status').textContent='Completed · '+results.filter(x=>!x.error).length+'/5 markets · saved in this browser';
+}
+$('p8Run').onclick=runPhase8;
+$('p8Clear').onclick=()=>{localStorage.removeItem('aiTraderPhase8Report');$('p8Rows').innerHTML='<tr><td colspan="8" class="muted">Saved Phase 8 report cleared. Run research to create a new report.</td></tr>';$('p8Status').textContent='Saved Phase 8 report cleared.';};
+try{const saved8=JSON.parse(localStorage.getItem('aiTraderPhase8Report')||'null');if(saved8?.results){p8Render(saved8.results,saved8.opt);$('p8Status').textContent='Previous Phase 8 report restored · '+new Date(saved8.savedAt).toLocaleString();}}catch(e){}
+
+
+// Phase 8.2 — paginated candle retrieval and auditable OHLC backtest.
+const P82_INTERVAL_MS={"15m":900000,"1h":3600000,"4h":14400000,"1d":86400000};
+async function p82Page(symbol,interval,endTime){
+ let last='Unknown network error';
+ for(const host of ['https://api.binance.com/api/v3/','https://api1.binance.com/api/v3/','https://api2.binance.com/api/v3/']){
+  try{const u=host+'klines?symbol='+symbol+'&interval='+interval+'&limit=1000&endTime='+endTime;const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.json();if(!Array.isArray(raw))throw Error('Unexpected Binance response');return raw.map(x=>({t:Number(x[0]),ct:Number(x[6]),o:Number(x[1]),h:Number(x[2]),l:Number(x[3]),c:Number(x[4]),v:Number(x[5])}));}catch(e){last=e.message;}
+ }
+ throw Error(last);
+}
+async function p82Fetch(symbol,interval,wanted){
+ const now=Date.now();let end=now,all=[],pages=0;
+ while(all.length<wanted&&pages<Math.ceil(wanted/1000)+2){const page=await p82Page(symbol,interval,end);if(!page.length)break;all=all.concat(page);const oldest=Math.min(...page.map(x=>x.t));if(oldest<=0)break;end=oldest-1;pages++;if(page.length<1000)break;}
+ const seen=new Set(),dups=[];for(const c of all){if(seen.has(c.t))dups.push(c.t);seen.add(c.t);}
+ const unique=[...new Map(all.map(c=>[c.t,c])).values()].sort((a,b)=>a.t-b.t);
+ const closed=unique.filter(c=>c.ct<now);
+ const valid=closed.filter(c=>[c.t,c.ct,c.o,c.h,c.l,c.c,c.v].every(Number.isFinite)&&c.o>0&&c.h>0&&c.l>0&&c.c>0&&c.v>=0&&c.h>=Math.max(c.o,c.c,c.l)&&c.l<=Math.min(c.o,c.c,c.h));
+ const step=P82_INTERVAL_MS[interval],gaps=[];for(let i=1;i<valid.length;i++){const d=valid[i].t-valid[i-1].t;if(d>step*1.5)gaps.push({from:valid[i-1].t,to:valid[i].t,missing:Math.max(1,Math.round(d/step)-1)});}
+ return {candles:valid.slice(-wanted),duplicates:dups.length,invalid:closed.length-valid.length,gaps,pages,requested:wanted,received:valid.length};
+}
+function p82Backtest(c,opt){
+ const cl=c.map(x=>x.c),fast=ema(cl,12),slow=ema(cl,26),slip=opt.slip/10000;let equity=100,peak=100,maxDD=0,pos=null,trades=[];
+ function finish(rawExit,i,reason){const exit=rawExit*(1-slip),gross=pos.qty*exit-pos.notional,exitFee=pos.qty*exit*FEE,net=gross-exitFee;equity+=net;peak=Math.max(peak,equity);maxDD=Math.max(maxDD,(peak-equity)/Math.max(peak,1e-9)*100);trades.push({entryIndex:pos.entryIndex,exitIndex:i,entry:pos.entry,exit,reason,net,equity,notional:pos.notional,entryFee:pos.entryFee,exitFee});pos=null;}
+ for(let i=30;i<c.length-1;i++){
+  const bar=c[i];
+  if(pos){const stopHit=bar.l<=pos.stop,targetHit=bar.h>=pos.target;if(stopHit)finish(pos.stop,i, targetHit?'STOP (both touched; conservative)':'STOP');else if(targetHit)finish(pos.target,i,'TARGET');else if(i-pos.entryIndex>=48)finish(bar.c,i,'TIME');else if(fast[i]<slow[i]&&fast[i-1]>=slow[i-1])finish(bar.c,i,'EMA REVERSAL');}
+  if(!pos){const r=calcRsi(cl.slice(0,i+1)),cross=fast[i]>slow[i]&&fast[i-1]<=slow[i-1];if(cross&&r!==null&&r>=45&&r<=70&&equity>1){const entry=c[i+1].o*(1+slip),riskCash=equity*(opt.risk/100),notional=Math.min(equity,riskCash/(opt.stop/100)),entryFee=notional*FEE,qty=(notional-entryFee)/entry;if(notional>0&&qty>0)pos={entryIndex:i+1,entry,notional,entryFee,qty,stop:entry*(1-opt.stop/100),target:entry*(1+opt.target/100)};}}
+ }
+ if(pos)finish(c[c.length-1].c,c.length-1,'END OF DATA');
+ const wins=trades.filter(t=>t.net>0),losses=trades.filter(t=>t.net<0),gw=wins.reduce((a,t)=>a+t.net,0),gl=losses.reduce((a,t)=>a+Math.abs(t.net),0);
+ return {trades,net:equity-100,equity,pf:gl?gw/gl:(gw?Infinity:0),dd:maxDD,winRate:trades.length?wins.length/trades.length*100:0};
+}
+function p82RenderLedger(key){const r=window.p82Results?.find(x=>x.key===key);if(!r||!r.audit){$('p82Ledger').innerHTML='<tr><td colspan="8" class="muted">No trade ledger for this market.</td></tr>';return;}const rows=r.audit.trades;if(!rows.length){$('p82Ledger').innerHTML='<tr><td colspan="8" class="muted">No trades generated by this rule set.</td></tr>';return;}$('p82Ledger').innerHTML=rows.slice(-100).map((t,i)=>`<tr><td>${i+1}</td><td>${new Date(r.candles[t.entryIndex].t).toISOString().replace('T',' ').slice(0,19)}</td><td>${new Date(r.candles[t.exitIndex].t).toISOString().replace('T',' ').slice(0,19)}</td><td>${t.entry.toPrecision(8)}</td><td>${t.exit.toPrecision(8)}</td><td>${t.reason}</td><td class="${t.net>=0?'positive':'negative'}">${p6Money(t.net)}</td><td>${p6Money(t.equity)}</td></tr>`).join('');}
+function p82Render(results,opt){
+ $('p82Rows').innerHTML=results.map(r=>{if(r.error)return `<tr><td><b>${P6_NAMES[r.key]}</b></td><td colspan="8" class="negative">${r.error}</td></tr>`;const a=r.quality,bt=r.audit;const pf=bt.pf===Infinity?'∞':bt.pf.toFixed(2);const quality=a.invalid===0&&a.duplicates===0&&a.gaps.length===0&&a.received>=Math.min(opt.count,200)?'CLEAN':'CHECK';return `<tr><td><b>${P6_NAMES[r.key]}</b></td><td>${a.used.toLocaleString()}</td><td>${a.duplicates}</td><td>${a.gaps.reduce((n,g)=>n+g.missing,0)}</td><td>${bt.trades.length}</td><td class="${bt.net>=0?'positive':'negative'}">${p6Money(bt.net)}</td><td>${pf}</td><td>${bt.dd.toFixed(2)}%</td><td class="${quality==='CLEAN'?'positive':'negative'}">${quality}${a.invalid?' · '+a.invalid+' invalid':''}</td></tr>`}).join('');
+ const ok=results.filter(x=>x.audit),tot=ok.reduce((n,x)=>n+x.audit.trades.length,0);$('p82Note').textContent=`${ok.length}/5 markets audited · ${tot} closed trades. Requested ${opt.count} candles per market; results use ${opt.timeframe}. Fee: 0.10% per side; slippage: ${opt.slip} bps per side. Entry is next-bar open; stop wins if stop and target both occur in one candle. Missing intervals are reported, not synthetically filled. This diagnostic does not prove a profitable edge and does not modify the paper wallet.`;
+ p82RenderLedger($('p82LedgerMarket').value);
+}
+async function runPhase82(){
+ const opt={timeframe:$('p82Timeframe').value,count:Number($('p82Candles').value),risk:Number($('p82Risk').value),stop:Number($('p82Stop').value),target:Number($('p82Target').value),slip:Number($('p82Slip').value)};
+ if(!(opt.risk>0&&opt.risk<=1&&opt.stop>=.2&&opt.target>=.2&&opt.slip>=0&&opt.slip<=100)){$('p82Status').textContent='Invalid settings. Risk max 1%; SL/TP positive; slippage 0–100 bps.';return;}
+ $('p82Run').disabled=true;const results=[];window.p82Results=results;
+ try{for(const key of P6_KEYS){$('p82Status').textContent='Fetching and auditing '+P6_NAMES[key]+'…';try{const q=await p82Fetch(key,opt.timeframe,opt.count);if(q.candles.length<100)throw Error('Only '+q.candles.length+' closed valid candles received; at least 100 required.');const audit=p82Backtest(q.candles,opt);const result={key,quality:{received:q.received,used:q.candles.length,duplicates:q.duplicates,invalid:q.invalid,gaps:q.gaps,pages:q.pages},candles:q.candles,audit};results.push(result);}catch(e){results.push({key,error:e.message});}p82Render(results,opt);}}
+ finally{$('p82Run').disabled=false;}
+ localStorage.setItem('aiTraderPhase82Report',JSON.stringify({savedAt:new Date().toISOString(),opt,results:results.map(r=>r.error?r:{...r,candles:undefined})}));$('p82Status').textContent='Completed · '+results.filter(x=>!x.error).length+'/5 markets · audit saved in this browser';
+}
+$('p82Run').onclick=runPhase82;$('p82LedgerMarket').onchange=()=>p82RenderLedger($('p82LedgerMarket').value);
+$('p82Clear').onclick=()=>{localStorage.removeItem('aiTraderPhase82Report');$('p82Rows').innerHTML='<tr><td colspan="9" class="muted">Saved Phase 8.2 report cleared.</td></tr>';$('p82Ledger').innerHTML='<tr><td colspan="8" class="muted">Run the audit to view individual trades.</td></tr>';$('p82Status').textContent='Saved Phase 8.2 report cleared.';};
+
+
+// Phase 8.3 — strict sequential execution, explicit cost accounting and reconciliation.
+function p83Backtest(c,opt){
+ const closes=c.map(x=>x.c),fast=ema(closes,12),slow=ema(closes,26),slip=opt.slip/10000,fee=FEE;
+ let equity=100,peak=100,maxDD=0,pos=null,trades=[],overlaps=0,entryFees=0,exitFees=0,slippageCost=0,realized=0,peakRisk=0;
+ const mark=(price)=>{let marked=equity;if(pos){const hypothetical=price*(1-slip),gross=pos.qty*hypothetical-pos.notional,closeFee=pos.qty*hypothetical*fee;marked+=gross-pos.entryFee-closeFee;}peak=Math.max(peak,marked);maxDD=Math.max(maxDD,(peak-marked)/Math.max(peak,1e-9)*100);};
+ function closeAt(rawPrice,i,reason,bar){
+  const exitFill=rawPrice*(1-slip),exitNotional=pos.qty*exitFill,exitFee=exitNotional*fee;
+  const gross=exitNotional-pos.notional,net=gross-pos.entryFee-exitFee;
+  const entrySlip=Math.max(0,pos.entry-pos.referenceEntry),exitSlip=Math.max(0,rawPrice-exitFill);
+  entryFees+=pos.entryFee;exitFees+=exitFee;slippageCost+=pos.qty*(entrySlip+exitSlip);equity+=net;realized+=net;
+  peak=Math.max(peak,equity);maxDD=Math.max(maxDD,(peak-equity)/Math.max(peak,1e-9)*100);
+  trades.push({entryIndex:pos.entryIndex,exitIndex:i,entryTime:c[pos.entryIndex].t,exitTime:c[i].t,entry:pos.entry,exit:exitFill,reason,notional:pos.notional,qty:pos.qty,entryFee:pos.entryFee,exitFee,net,equity,riskCash:pos.riskCash});pos=null;
+ }
+ for(let i=30;i<c.length-1;i++){
+  const bar=c[i];
+  if(pos){
+   // Conservative gap handling: adverse stop gaps fill at the worse opening price.
+   const stopGap=bar.o<=pos.stop,stopTouch=bar.l<=pos.stop,targetGap=bar.o>=pos.target,targetTouch=bar.h>=pos.target;
+   if(stopGap)closeAt(bar.o,i,'STOP GAP',bar);
+   else if(stopTouch)closeAt(pos.stop,i,(targetTouch||targetGap)?'STOP (both touched; conservative)':'STOP',bar);
+   else if(targetTouch||targetGap)closeAt(pos.target,i,'TARGET',bar);
+   else if(i-pos.entryIndex>=48)closeAt(bar.c,i,'TIME',bar);
+   else if(fast[i]<slow[i]&&fast[i-1]>=slow[i-1])closeAt(bar.c,i,'EMA REVERSAL',bar);
+   if(pos)mark(bar.c);
+   // Critical: after an exit, do not open another position on the same candle.
+   if(!pos)continue;
+  }
+  if(!pos){
+   const r=calcRsi(closes.slice(0,i+1)),cross=fast[i]>slow[i]&&fast[i-1]<=slow[i-1];
+   if(cross&&r!==null&&r>=45&&r<=70&&equity>1){
+    const referenceEntry=c[i+1].o,entry=referenceEntry*(1+slip);
+    const riskCash=equity*(opt.risk/100);
+    // Size against stop distance plus both-side fees and both-side slippage.
+    const costRate=(opt.stop/100)+(2*fee)+(2*slip);
+    const notional=Math.min(equity,riskCash/costRate),entryFee=notional*fee,qty=notional/entry;
+    if(notional>0&&qty>0){
+     const riskAtStop=qty*(entry-(entry*(1-opt.stop/100)))+entryFee+(qty*entry*(1-opt.stop/100)*fee)+qty*entry*2*slip;
+     peakRisk=Math.max(peakRisk,riskAtStop/Math.max(equity,1e-9)*100);
+     pos={entryIndex:i+1,entryTime:c[i+1].t,referenceEntry,entry,notional,entryFee,qty,stop:entry*(1-opt.stop/100),target:entry*(1+opt.target/100),riskCash};
+    }
+   }
+  }
+ }
+ if(pos)closeAt(c[c.length-1].c,c.length-1,'END OF DATA',c[c.length-1]);
+ for(let i=1;i<trades.length;i++)if(trades[i].entryTime<=trades[i-1].exitTime)overlaps++;
+ const wins=trades.filter(t=>t.net>0),losses=trades.filter(t=>t.net<0),grossWin=wins.reduce((a,t)=>a+t.net,0),grossLoss=losses.reduce((a,t)=>a+Math.abs(t.net),0);
+ const sumNet=trades.reduce((a,t)=>a+t.net,0),reconDiff=Math.abs((100+sumNet)-equity),feeLedger=trades.reduce((a,t)=>a+t.entryFee+t.exitFee,0),feeDiff=Math.abs(feeLedger-(entryFees+exitFees));
+ const chronological=trades.every((t,i)=>t.exitTime>=t.entryTime&&(i===0||t.entryTime>trades[i-1].exitTime));
+ const costsOk=feeDiff<1e-7&&trades.every(t=>t.entryFee>=0&&t.exitFee>=0);
+ const equityOk=reconDiff<1e-6;
+ return {trades,net:equity-100,equity,pf:grossLoss?grossWin/grossLoss:(grossWin?Infinity:0),dd:maxDD,winRate:trades.length?wins.length/trades.length*100:0,overlaps,entryFees,exitFees,slippageCost,feeDiff,reconDiff,chronological,costsOk,equityOk,peakRisk};
+}
+function p83RenderLedger(key){const r=window.p83Results?.find(x=>x.key===key);if(!r||!r.audit){$('p83Ledger').innerHTML='<tr><td colspan="10" class="muted">No ledger for this market.</td></tr>';return;}const rows=r.audit.trades;if(!rows.length){$('p83Ledger').innerHTML='<tr><td colspan="10" class="muted">No trades generated by this strategy.</td></tr>';return;}$('p83Ledger').innerHTML=rows.slice(-150).map((t,i)=>`<tr><td>${i+1}</td><td>${new Date(t.entryTime).toISOString().replace('T',' ').slice(0,19)}</td><td>${new Date(t.exitTime).toISOString().replace('T',' ').slice(0,19)}</td><td>${t.entry.toPrecision(8)}</td><td>${t.exit.toPrecision(8)}</td><td>${t.reason}</td><td>${p6Money(t.entryFee)}</td><td>${p6Money(t.exitFee)}</td><td class="${t.net>=0?'positive':'negative'}">${p6Money(t.net)}</td><td>${p6Money(t.equity)}</td></tr>`).join('');}
+function p83Render(results,opt){
+ $('p83Rows').innerHTML=results.map(r=>{if(r.error)return `<tr><td><b>${P6_NAMES[r.key]}</b></td><td colspan="9" class="negative">${r.error}</td></tr>`;const a=r.quality,b=r.audit,pf=b.pf===Infinity?'∞':b.pf.toFixed(2),cost=b.costsOk?'PASS':'FAIL',eq=b.equityOk?'PASS':'FAIL',res=b.chronological&&b.overlaps===0&&b.costsOk&&b.equityOk?'INTEGRITY PASS':'CHECK';return `<tr><td><b>${P6_NAMES[r.key]}</b></td><td>${a.used.toLocaleString()}</td><td>${b.trades.length}</td><td class="${b.net>=0?'positive':'negative'}">${p6Money(b.net)}</td><td>${pf}</td><td>${b.dd.toFixed(2)}%</td><td class="${b.overlaps===0?'positive':'negative'}">${b.overlaps}</td><td class="${b.costsOk?'positive':'negative'}">${cost}</td><td class="${b.equityOk?'positive':'negative'}">${eq}</td><td class="${res==='INTEGRITY PASS'?'positive':'negative'}">${res}</td></tr>`}).join('');
+ const ok=results.filter(x=>x.audit),tot=ok.reduce((n,x)=>n+x.audit.trades.length,0),over=ok.reduce((n,x)=>n+x.audit.overlaps,0),net=ok.reduce((n,x)=>n+x.audit.net,0);
+ $('p83Note').textContent=`${ok.length}/5 markets audited · ${tot} trades · combined independent-account P&L ${p6Money(net)} (not a shared portfolio). Overlap violations: ${over}. Settings: ${opt.count} candles, ${opt.timeframe}, risk ${opt.risk}%, SL ${opt.stop}%, TP ${opt.target}%, fee 0.10% each side, slippage ${opt.slip} bps each side. Each market uses its own $100 simulation. Integrity PASS means ledger sequencing and arithmetic reconcile; it does not mean profitable or ready for live trading.`;
+ p83RenderLedger($('p83LedgerMarket').value);
+}
+async function runPhase83(){
+ const opt={timeframe:$('p83Timeframe').value,count:Number($('p83Candles').value),risk:Number($('p83Risk').value),stop:Number($('p83Stop').value),target:Number($('p83Target').value),slip:Number($('p83Slip').value)};
+ if(!(opt.risk>0&&opt.risk<=1&&opt.stop>=.2&&opt.target>=.2&&opt.slip>=0&&opt.slip<=100)){$('p83Status').textContent='Invalid settings. Risk max 1%; SL/TP positive; slippage 0–100 bps.';return;}
+ $('p83Run').disabled=true;const results=[];window.p83Results=results;
+ try{for(const key of P6_KEYS){$('p83Status').textContent='Fetching and checking '+P6_NAMES[key]+'…';try{const q=await p82Fetch(key,opt.timeframe,opt.count);if(q.candles.length<100)throw Error('Only '+q.candles.length+' closed valid candles received; at least 100 required.');const audit=p83Backtest(q.candles,opt);results.push({key,quality:{received:q.received,used:q.candles.length,duplicates:q.duplicates,invalid:q.invalid,gaps:q.gaps,pages:q.pages},audit});}catch(e){results.push({key,error:e.message});}p83Render(results,opt);}}
+ finally{$('p83Run').disabled=false;}
+ localStorage.setItem('aiTraderPhase83Report',JSON.stringify({savedAt:new Date().toISOString(),opt,results:results.map(r=>r.error?r:{...r,audit:{...r.audit,trades:undefined}})}));$('p83Status').textContent='Completed · '+results.filter(x=>!x.error).length+'/5 markets · integrity report saved in this browser';
+}
+$('p83Run').onclick=runPhase83;$('p83LedgerMarket').onchange=()=>p83RenderLedger($('p83LedgerMarket').value);
+$('p83Clear').onclick=()=>{localStorage.removeItem('aiTraderPhase83Report');$('p83Rows').innerHTML='<tr><td colspan="10" class="muted">Saved Phase 8.3 report cleared.</td></tr>';$('p83Ledger').innerHTML='<tr><td colspan="10" class="muted">Run the audit to view individual trades.</td></tr>';$('p83Status').textContent='Saved Phase 8.3 report cleared.';};
+
+
+// Phase 8.4 — train-only strategy selection, frozen walk-forward test and volatility-scaled risk.
+const P84_STRATEGIES=[
+ {id:'EMA12/26 + RSI',name:'EMA12/26 + RSI',fast:12,slow:26,rsiLo:45,rsiHi:70,kind:'cross'},
+ {id:'EMA9/21 + RSI',name:'EMA9/21 + RSI',fast:9,slow:21,rsiLo:50,rsiHi:72,kind:'cross'},
+ {id:'EMA20/50 trend',name:'EMA20/50 trend',fast:20,slow:50,rsiLo:48,rsiHi:68,kind:'trend'}
+];
+function p84AtrPct(c,i){
+ let sum=0,n=0;for(let j=Math.max(1,i-13);j<=i;j++){const x=c[j],prev=c[j-1];const tr=Math.max(x.h-x.l,Math.abs(x.h-prev.c),Math.abs(x.l-prev.c));if(Number.isFinite(tr)){sum+=tr;n++;}}
+ return n&&c[i].c>0?(sum/n)/c[i].c*100:2;
+}
+function p84Signals(c,s){
+ const cl=c.map(x=>x.c),f=ema(cl,s.fast),sl=ema(cl,s.slow),out=new Array(c.length).fill(false);
+ for(let i=Math.max(s.slow+2,30);i<c.length;i++){
+  const r=calcRsi(cl.slice(0,i+1));
+  if(r===null||r<s.rsiLo||r>s.rsiHi)continue;
+  out[i]=f[i]>sl[i]&&cl[i]>f[i]&&(s.kind!=='trend'||f[i]>f[i-1]);
+ }
+ return out;
+}
+function p84Sim(c,s,opt){
+ if(c.length<80)return {net:0,trades:0,pf:0,dd:0,avgRisk:0,insufficient:true};
+ const sig=p84Signals(c,s),slip=opt.slip/10000;let equity=100,peak=100,maxDD=0,pos=null,rows=[],riskSum=0,riskN=0;
+ function close(raw,i,why){
+  const fill=raw*(1-slip),exitVal=pos.qty*fill,feeOut=exitVal*FEE,net=exitVal-pos.notional-pos.feeIn-feeOut;
+  equity+=net;rows.push({net,reason:why});peak=Math.max(peak,equity);maxDD=Math.max(maxDD,(peak-equity)/Math.max(peak,1e-9)*100);pos=null;
+ }
+ for(let i=1;i<c.length-1;i++){
+  const b=c[i];
+  if(pos){
+   const sg=b.o<=pos.stop,st=b.l<=pos.stop,tg=b.o>=pos.target,tt=b.h>=pos.target;
+   if(sg)close(b.o,i,'STOP GAP');
+   else if(st)close(pos.stop,i,(tg||tt)?'STOP BOTH':'STOP');
+   else if(tg||tt)close(pos.target,i,'TARGET');
+   else if(i-pos.entryIndex>=48)close(b.c,i,'TIME');
+   else if(!sig[i]&&sig[i-1])close(b.c,i,'SIGNAL EXIT');
+   if(pos) {const marked=equity+pos.qty*(b.c*(1-slip))-pos.notional-pos.feeIn-pos.qty*(b.c*(1-slip))*FEE;peak=Math.max(peak,marked);maxDD=Math.max(maxDD,(peak-marked)/Math.max(peak,1e-9)*100);}
+   if(!pos)continue;
+  }
+  if(!pos&&sig[i]&&equity>1){
+   const atr=p84AtrPct(c,i),factor=atr<1?1:(atr<=2?.5:.25),riskPct=opt.risk*factor,riskCash=equity*riskPct/100;
+   const costRate=opt.stop/100+2*FEE+2*slip,notional=Math.min(equity,riskCash/costRate);
+   const ref=c[i+1].o,entry=ref*(1+slip),qty=notional/entry,feeIn=notional*FEE;
+   if(notional>0&&qty>0){pos={entryIndex:i+1,notional,qty,feeIn,stop:entry*(1-opt.stop/100),target:entry*(1+opt.target/100)};riskSum+=riskPct;riskN++;}
+  }
+ }
+ if(pos)close(c[c.length-1].c,c.length-1,'END DATA');
+ const wins=rows.filter(x=>x.net>0).reduce((a,x)=>a+x.net,0),loss=rows.filter(x=>x.net<0).reduce((a,x)=>a+Math.abs(x.net),0);
+ return {net:equity-100,trades:rows.length,pf:loss?wins/loss:(wins?Infinity:0),dd:maxDD,avgRisk:riskN?riskSum/riskN:0};
+}
+function p84Research(c,opt){
+ const a=Math.floor(c.length*.6),b=Math.floor(c.length*.8),train=c.slice(0,a),valid=c.slice(a,b),test=c.slice(b);
+ if(train.length<100||valid.length<30||test.length<30)return {insufficient:true,assessment:'INSUFFICIENT HISTORY'};
+ const candidates=P84_STRATEGIES.map(s=>({strategy:s,train:p84Sim(train,s,opt)}));
+ candidates.sort((x,y)=>{
+  const sx=x.train.trades>=5?1:0,sy=y.train.trades>=5?1:0;if(sx!==sy)return sy-sx;
+  const score=z=>z.trades>=5?z.net/(1+z.dd/10):-1e9;
+  return score(y.train)-score(x.train);
+ });
+ const chosen=candidates[0],validation=p84Sim(valid,chosen.strategy,opt),testResult=p84Sim(test,chosen.strategy,opt);
+ const enough=chosen.train.trades>=5&&validation.trades>=5&&testResult.trades>=5;
+ const passed=enough&&chosen.train.net>0&&validation.net>0&&testResult.net>0&&testResult.pf>1&&testResult.dd<10;
+ return {strategy:chosen.strategy.name,train:chosen.train,validation,test:testResult,passed,assessment:passed?'RESEARCH SCREEN PASS':(!enough?'INSUFFICIENT TEST SAMPLE':'REJECT · OOS RULES FAILED')};
+}
+function p84Render(results,opt){
+ $('p84Rows').innerHTML=results.map(r=>{
+  if(r.error)return `<tr><td><b>${P6_NAMES[r.key]}</b></td><td colspan="8" class="negative">${r.error}</td></tr>`;
+  if(r.insufficient)return `<tr><td><b>${P6_NAMES[r.key]}</b></td><td colspan="8" class="negative">${r.assessment}</td></tr>`;
+  const f=x=>(x>=0?'+':'')+p6Money(x),pf=r.test.pf===Infinity?'∞':r.test.pf.toFixed(2);
+  return `<tr><td><b>${P6_NAMES[r.key]}</b></td><td>${r.strategy}</td><td class="${r.train.net>=0?'positive':'negative'}">${f(r.train.net)} / ${r.train.trades}</td><td class="${r.validation.net>=0?'positive':'negative'}">${f(r.validation.net)} / ${r.validation.trades}</td><td class="${r.test.net>=0?'positive':'negative'}">${f(r.test.net)} / ${r.test.trades}</td><td>${pf}</td><td>${r.test.dd.toFixed(2)}%</td><td>${r.test.avgRisk.toFixed(2)}%</td><td class="${r.passed?'positive':'negative'}">${r.assessment}</td></tr>`;
+ }).join('');
+ const valid=results.filter(r=>r.test),passes=valid.filter(r=>r.passed).length;
+ $('p84Note').textContent=`${valid.length}/5 markets completed. ${passes}/5 passed the strict research screen. Data split: first 60% training, next 20% validation, final 20% untouched test. Candidate selected using training data only; frozen strategy then evaluated on validation and test. Risk scales down as ATR volatility rises. Settings: ${opt.count} candles, ${opt.timeframe}, base risk ${opt.risk}%, SL ${opt.stop}%, TP ${opt.target}%, fee 0.10% per side, slippage ${opt.slip} bps per side. This does not change the paper wallet and is not a profitability guarantee.`;
+}
+async function runPhase84(){
+ const opt={timeframe:$('p84Timeframe').value,count:Number($('p84Candles').value),risk:Number($('p84Risk').value),stop:Number($('p84Stop').value),target:Number($('p84Target').value),slip:Number($('p84Slip').value)};
+ if(!(opt.risk>0&&opt.risk<=1&&opt.stop>=.2&&opt.target>=.2&&opt.slip>=0&&opt.slip<=100)){$('p84Status').textContent='Invalid settings. Base risk max 1%; SL/TP positive; slippage 0–100 bps.';return;}
+ $('p84Run').disabled=true;const results=[];
+ try{
+  for(const key of P6_KEYS){
+   $('p84Status').textContent='Fetching and researching '+P6_NAMES[key]+'…';
+   try{const q=await p82Fetch(key,opt.timeframe,opt.count);if(q.candles.length<200)throw Error('Only '+q.candles.length+' closed candles; at least 200 required.');results.push({key,...p84Research(q.candles,opt)});}
+   catch(e){results.push({key,error:e.message});}
+   p84Render(results,opt);
+  }
+ }finally{$('p84Run').disabled=false;}
+ try{localStorage.setItem('aiTraderPhase84Report',JSON.stringify({savedAt:new Date().toISOString(),opt,results}));}catch(e){}
+ $('p84Status').textContent='Completed · '+results.filter(r=>!r.error).length+'/5 markets · report saved in this browser';
+}
+$('p84Run').onclick=runPhase84;
+$('p84Clear').onclick=()=>{localStorage.removeItem('aiTraderPhase84Report');$('p84Rows').innerHTML='<tr><td colspan="9" class="muted">Saved Phase 8.4 report cleared.</td></tr>';$('p84Status').textContent='Saved Phase 8.4 report cleared.';};
+try{const saved84=JSON.parse(localStorage.getItem('aiTraderPhase84Report')||'null');if(saved84?.results){p84Render(saved84.results,saved84.opt);$('p84Status').textContent='Previous Phase 8.4 report restored · '+new Date(saved84.savedAt).toLocaleString();}}catch(e){}
+
+
+// Phase 8.5 — multi-filter candidate comparison with train-only selection and untouched test.
+const P85_CANDIDATES=[
+ {name:'EMA + RSI',fast:12,slow:26,rsiLo:48,rsiHi:68,adx:0,macd:false},
+ {name:'EMA + RSI + MACD',fast:12,slow:26,rsiLo:48,rsiHi:68,adx:0,macd:true},
+ {name:'EMA + RSI + ADX',fast:20,slow:50,rsiLo:45,rsiHi:67,adx:18,macd:false},
+ {name:'EMA + RSI + MACD + ADX',fast:20,slow:50,rsiLo:45,rsiHi:67,adx:20,macd:true}
+];
+function p85Adx(c,i,n=14){
+ if(i<n*2+2)return 0;let tr=0,pdm=0,mdm=0;
+ for(let j=i-n+1;j<=i;j++){const a=c[j],p=c[j-1];const up=a.h-p.h,down=p.l-a.l;tr+=Math.max(a.h-a.l,Math.abs(a.h-p.c),Math.abs(a.l-p.c));if(up>down&&up>0)pdm+=up;else if(down>up&&down>0)mdm+=down;}
+ if(!tr)return 0;const pdi=100*pdm/tr,mdi=100*mdm/tr;return pdi+mdi?100*Math.abs(pdi-mdi)/(pdi+mdi):0;
+}
+function p85SignalSeries(c,strat){
+ const cl=c.map(x=>x.c),fast=ema(cl,strat.fast),slow=ema(cl,strat.slow),m12=ema(cl,12),m26=ema(cl,26),macd=m12.map((v,i)=>v-m26[i]),sig=ema(macd,9),out=new Array(c.length).fill(false);
+ for(let i=Math.max(strat.slow+20,60);i<c.length;i++){const r=calcRsi(cl.slice(0,i+1)),adx=p85Adx(c,i);if(r===null||r<strat.rsiLo||r>strat.rsiHi)continue;if(!(fast[i]>slow[i]&&cl[i]>fast[i]))continue;if(strat.macd&&!(macd[i]>sig[i]&&macd[i]>0))continue;if(strat.adx&&adx<strat.adx)continue;out[i]=true;}return out;
+}
+function p85Sim(c,strat,opt){
+ if(c.length<100)return{net:0,trades:0,pf:0,dd:0,insufficient:true};const sig=p85SignalSeries(c,strat),slip=opt.slip/10000;let equity=100,peak=100,maxDD=0,pos=null,closed=[],lastExit=-1;
+ function close(raw,i,why){const fill=raw*(1-slip),gross=pos.qty*fill-pos.notional,feeOut=pos.qty*fill*FEE,net=gross-pos.feeIn-feeOut;equity+=net;closed.push({net,why});peak=Math.max(peak,equity);maxDD=Math.max(maxDD,(peak-equity)/Math.max(peak,1e-9)*100);pos=null;lastExit=i;}
+ for(let i=1;i<c.length-1;i++){const b=c[i];if(pos){const gap=b.o<=pos.stop,stop=b.l<=pos.stop,target=b.h>=pos.target;if(gap)close(b.o,i,'STOP GAP');else if(stop)close(pos.stop,i,'STOP');else if(target)close(pos.target,i,'TARGET');else if(i-pos.entryIndex>=72)close(b.c,i,'TIME');else if(!sig[i]&&sig[i-1])close(b.c,i,'FILTER EXIT');if(pos){const mark=equity+pos.qty*b.c*(1-slip)-pos.notional-pos.feeIn-pos.qty*b.c*(1-slip)*FEE;peak=Math.max(peak,mark);maxDD=Math.max(maxDD,(peak-mark)/Math.max(peak,1e-9)*100);}}
+  if(!pos&&i>lastExit+1&&sig[i]&&equity>1){const ref=c[i+1].o,entry=ref*(1+slip),riskCash=equity*opt.risk/100,costRate=opt.stop/100+2*FEE+2*slip,notional=Math.min(equity,riskCash/costRate),qty=notional/entry;if(notional>0&&qty>0)pos={entryIndex:i+1,notional,qty,feeIn:notional*FEE,stop:entry*(1-opt.stop/100),target:entry*(1+opt.target/100)};}
+ }if(pos)close(c[c.length-1].c,c.length-1,'END DATA');const wins=closed.filter(x=>x.net>0).reduce((a,x)=>a+x.net,0),loss=closed.filter(x=>x.net<0).reduce((a,x)=>a+Math.abs(x.net),0);return{net:equity-100,trades:closed.length,pf:loss?wins/loss:(wins?Infinity:0),dd:maxDD};
+}
+function p85Research(c,opt){const a=Math.floor(c.length*.6),b=Math.floor(c.length*.8),train=c.slice(0,a),valid=c.slice(a,b),test=c.slice(b);if(train.length<100||valid.length<100||test.length<100)return{insufficient:true,assessment:'INSUFFICIENT HISTORY'};const ranked=P85_CANDIDATES.map(strategy=>({strategy,train:p85Sim(train,strategy,opt)}));ranked.sort((x,y)=>{const score=z=>z.train.trades>=10?z.train.net/(1+z.train.dd/10):-1e9;return score(y)-score(x);});const pick=ranked[0],validation=p85Sim(valid,pick.strategy,opt),testResult=p85Sim(test,pick.strategy,opt),enough=pick.train.trades>=10&&validation.trades>=10&&testResult.trades>=10,passed=enough&&pick.train.net>0&&validation.net>0&&testResult.net>0&&testResult.pf>1.1&&testResult.dd<10;const assessment=passed?(testResult.trades>=30?'RESEARCH SCREEN PASS':'PASS · LOW SAMPLE'):(testResult.trades<10||validation.trades<10||pick.train.trades<10?'INSUFFICIENT SAMPLE':'REJECT · OOS RULES FAILED');return{strategy:pick.strategy.name,train:pick.train,validation,test:testResult,passed,assessment};}
+function p85Render(results,opt){$('p85Rows').innerHTML=results.map(r=>{if(r.error)return`<tr><td><b>${P6_NAMES[r.key]}</b></td><td colspan="8" class="negative">${r.error}</td></tr>`;if(r.insufficient)return`<tr><td><b>${P6_NAMES[r.key]}</b></td><td colspan="8" class="negative">${r.assessment}</td></tr>`;const money=x=>(x>=0?'+':'')+p6Money(x),pf=r.test.pf===Infinity?'∞':r.test.pf.toFixed(2);return`<tr><td><b>${P6_NAMES[r.key]}</b></td><td>${r.strategy}</td><td class="${r.train.net>=0?'positive':'negative'}">${money(r.train.net)} / ${r.train.trades}</td><td class="${r.validation.net>=0?'positive':'negative'}">${money(r.validation.net)} / ${r.validation.trades}</td><td class="${r.test.net>=0?'positive':'negative'}">${money(r.test.net)} / ${r.test.trades}</td><td>${pf}</td><td>${r.test.dd.toFixed(2)}%</td><td>${r.test.trades}</td><td class="${r.passed?'positive':'negative'}">${r.assessment}</td></tr>`;}).join('');const done=results.filter(r=>r.test),pass=done.filter(r=>r.passed).length;$('p85Note').textContent=`${done.length}/5 markets completed; ${pass}/5 passed. Training-only selection; validation and final 20% test remain separate. Settings: ${opt.count} candles, ${opt.timeframe}, risk ${opt.risk}%, SL ${opt.stop}%, TP ${opt.target}%, estimated fee 0.10% per side, slippage ${opt.slip} bps per side. A minimum 10 trades per segment is required; 30+ test trades preferred. No strategy is promoted to live trading.`;}
+async function runPhase85(){const opt={timeframe:$('p85Timeframe').value,count:Number($('p85Candles').value),risk:Number($('p85Risk').value),stop:Number($('p85Stop').value),target:Number($('p85Target').value),slip:Number($('p85Slip').value)};if(!(opt.risk>0&&opt.risk<=1&&opt.stop>=.2&&opt.target>=.2&&opt.slip>=0&&opt.slip<=100)){$('p85Status').textContent='Invalid settings. Risk max 1%; SL/TP positive; slippage 0–100 bps.';return;}$('p85Run').disabled=true;const results=[];try{for(const key of P6_KEYS){$('p85Status').textContent='Downloading and validating '+P6_NAMES[key]+'…';try{const q=await p82Fetch(key,opt.timeframe,opt.count);if(q.candles.length<300)throw Error('Only '+q.candles.length+' closed candles; at least 300 required.');results.push({key,...p85Research(q.candles,opt)});}catch(e){results.push({key,error:e.message});}p85Render(results,opt);}}finally{$('p85Run').disabled=false;}try{localStorage.setItem('aiTraderPhase85Report',JSON.stringify({savedAt:new Date().toISOString(),opt,results}));}catch(e){}$('p85Status').textContent='Completed · '+results.filter(r=>!r.error).length+'/5 markets · report saved in this browser';}
+$('p85Run').onclick=runPhase85;$('p85Clear').onclick=()=>{localStorage.removeItem('aiTraderPhase85Report');$('p85Rows').innerHTML='<tr><td colspan="9" class="muted">Saved Phase 8.5 report cleared.</td></tr>';$('p85Status').textContent='Saved Phase 8.5 report cleared.';};try{const saved85=JSON.parse(localStorage.getItem('aiTraderPhase85Report')||'null');if(saved85?.results){p85Render(saved85.results,saved85.opt);$('p85Status').textContent='Previous Phase 8.5 report restored · '+new Date(saved85.savedAt).toLocaleString();}}catch(e){}
+
+
+// Phase 8.6 — regime and direction diagnostics on the untouched final 20% only.
+function p86Regime(c,i,fast50){const adx=p85Adx(c,i),slope=i>=10?(fast50[i]-fast50[i-10])/Math.max(fast50[i-10],1e-9)*100:0;if(adx>=18&&slope>0&&c[i].c>fast50[i])return'bull';if(adx>=18&&slope<0&&c[i].c<fast50[i])return'bear';return'sideways';}
+function p86Sim(c,bucket,opt){const cl=c.map(x=>x.c),e12=ema(cl,12),e26=ema(cl,26),e20=ema(cl,20),e50=ema(cl,50),slip=opt.slip/10000;let eq=100,peak=100,dd=0,pos=null,closed=[],lastExit=-1;
+ function finish(raw,i,reason){const exit=pos.side==='long'?raw*(1-slip):raw*(1+slip),gross=pos.side==='long'?pos.qty*(exit-pos.entry):pos.qty*(pos.entry-exit),feeOut=pos.qty*exit*FEE,net=gross-pos.feeIn-feeOut;eq+=net;closed.push({net,reason});peak=Math.max(peak,eq);dd=Math.max(dd,(peak-eq)/Math.max(peak,1e-9)*100);pos=null;lastExit=i;}
+ for(let i=60;i<c.length-1;i++){const b=c[i],rsi=calcRsi(cl.slice(0,i+1)),reg=p86Regime(c,i,e50);let side=null;if(bucket==='bull'&&reg==='bull'&&e12[i]>e26[i]&&rsi>=50&&rsi<=68)side='long';if(bucket==='bear'&&reg==='bear'&&e12[i]<e26[i]&&rsi>=32&&rsi<=50)side='short';if(bucket==='sideways'&&reg==='sideways'){if(rsi<=35&&cl[i]<e20[i])side='long';else if(rsi>=65&&cl[i]>e20[i])side='short';}
+ if(pos){const stopHit=pos.side==='long'?b.l<=pos.stop:b.h>=pos.stop,targetHit=pos.side==='long'?b.h>=pos.target:b.l<=pos.target,gap=pos.side==='long'?b.o<=pos.stop:b.o>=pos.stop;if(gap)finish(b.o,i,'STOP GAP');else if(stopHit)finish(pos.stop,i,'STOP');else if(targetHit)finish(pos.target,i,'TARGET');else if(i-pos.entryIndex>=72)finish(b.c,i,'TIME');else if(side&&side!==pos.side)finish(b.c,i,'SIGNAL EXIT');if(pos){const mark=pos.side==='long'?pos.qty*b.c*(1-slip)-pos.notional-pos.feeIn-pos.qty*b.c*(1-slip)*FEE:pos.notional-pos.qty*b.c*(1+slip)-pos.feeIn-pos.qty*b.c*(1+slip)*FEE;const marked=eq+mark;peak=Math.max(peak,marked);dd=Math.max(dd,(peak-marked)/Math.max(peak,1e-9)*100);}}
+ if(!pos&&side&&i>lastExit+1&&eq>1){const raw=c[i+1].o,entry=side==='long'?raw*(1+slip):raw*(1-slip),riskCash=eq*opt.risk/100,costRate=opt.stop/100+2*FEE+2*slip,notional=Math.min(eq,riskCash/costRate),qty=notional/entry;if(qty>0)pos={side,entry,entryIndex:i+1,notional,qty,feeIn:notional*FEE,stop:side==='long'?entry*(1-opt.stop/100):entry*(1+opt.stop/100),target:side==='long'?entry*(1+opt.target/100):entry*(1-opt.target/100)};}}
+ if(pos)finish(c[c.length-1].c,c.length-1,'END DATA');const win=closed.filter(x=>x.net>0).reduce((a,x)=>a+x.net,0),loss=closed.filter(x=>x.net<0).reduce((a,x)=>a+Math.abs(x.net),0);return{net:eq-100,trades:closed.length,pf:loss?win/loss:(win?Infinity:0),dd};}
+function p86Research(c,opt){const test=c.slice(Math.floor(c.length*.8));if(test.length<150)return{error:'Insufficient untouched test history'};return{bull:p86Sim(test,'bull',opt),bear:p86Sim(test,'bear',opt),sideways:p86Sim(test,'sideways',opt)};}
+function p86Render(results,opt){const fmt=x=>(x.net>=0?'+':'')+p6Money(x.net)+' / '+x.trades,pf=x=>x.pf===Infinity?'∞':x.pf.toFixed(2);$('p86Rows').innerHTML=results.map(r=>{if(r.error)return`<tr><td><b>${P6_NAMES[r.key]}</b></td><td colspan="7" class="negative">${r.error}</td></tr>`;const buckets=[r.bull,r.bear,r.sideways],good=buckets.filter(x=>x.trades>=30&&x.net>0&&x.pf>1.1).length,any=buckets.some(x=>x.trades>=30);const assess=good?'PROMISING BUCKET · REQUIRES FURTHER TEST':any?'NO BUCKET PASSED':'INSUFFICIENT SAMPLE';return`<tr><td><b>${P6_NAMES[r.key]}</b></td><td class="${r.bull.net>=0?'positive':'negative'}">${fmt(r.bull)}</td><td>${pf(r.bull)}</td><td class="${r.bear.net>=0?'positive':'negative'}">${fmt(r.bear)}</td><td>${pf(r.bear)}</td><td class="${r.sideways.net>=0?'positive':'negative'}">${fmt(r.sideways)}</td><td>${pf(r.sideways)}</td><td class="${good?'positive':'negative'}">${assess}</td></tr>`;}).join('');const done=results.filter(r=>!r.error);$('p86Note').textContent=`${done.length}/5 markets completed. Final 20% untouched segment only; each direction/regime bucket is an independent $100 simulation. Settings: ${opt.count} requested candles, ${opt.timeframe}, risk ${opt.risk}%, SL ${opt.stop}%, TP ${opt.target}%, fee 0.10% per side and slippage ${opt.slip} bps per side. A promising bucket is not a trading recommendation; it requires additional out-of-sample and paper-forward testing.`;}
+async function runPhase86(){const opt={timeframe:$('p86Timeframe').value,count:Number($('p86Candles').value),risk:Number($('p86Risk').value),stop:Number($('p86Stop').value),target:Number($('p86Target').value),slip:Number($('p86Slip').value)};if(!(opt.risk>0&&opt.risk<=1&&opt.stop>=.2&&opt.target>=.2&&opt.slip>=0&&opt.slip<=100)){$('p86Status').textContent='Invalid settings. Risk max 1%; SL/TP positive; slippage 0–100 bps.';return;}$('p86Run').disabled=true;const results=[];try{for(const key of P6_KEYS){$('p86Status').textContent='Downloading and diagnosing '+P6_NAMES[key]+'…';try{const q=await p82Fetch(key,opt.timeframe,opt.count);if(q.candles.length<500)throw Error('Only '+q.candles.length+' closed candles; at least 500 required.');results.push({key,...p86Research(q.candles,opt)});}catch(e){results.push({key,error:e.message});}p86Render(results,opt);}}finally{$('p86Run').disabled=false;}try{localStorage.setItem('aiTraderPhase86Report',JSON.stringify({savedAt:new Date().toISOString(),opt,results}));}catch(e){}$('p86Status').textContent='Completed · '+results.filter(r=>!r.error).length+'/5 markets · report saved in this browser';}
+$('p86Run').onclick=runPhase86;$('p86Clear').onclick=()=>{localStorage.removeItem('aiTraderPhase86Report');$('p86Rows').innerHTML='<tr><td colspan="8" class="muted">Saved Phase 8.6 report cleared.</td></tr>';$('p86Status').textContent='Saved Phase 8.6 report cleared.';};try{const saved86=JSON.parse(localStorage.getItem('aiTraderPhase86Report')||'null');if(saved86?.results){p86Render(saved86.results,saved86.opt);$('p86Status').textContent='Previous Phase 8.6 report restored · '+new Date(saved86.savedAt).toLocaleString();}}catch(e){}
+
+
+// Phase 8.7 — timestamp-aligned multi-market portfolio risk diagnostics.
+function p87Pearson(a,b){const n=Math.min(a.length,b.length);if(n<30)return null;const x=a.slice(0,n),y=b.slice(0,n),mx=x.reduce((v,z)=>v+z,0)/n,my=y.reduce((v,z)=>v+z,0)/n;let cov=0,vx=0,vy=0;for(let i=0;i<n;i++){const dx=x[i]-mx,dy=y[i]-my;cov+=dx*dy;vx+=dx*dx;vy+=dy*dy;}return vx>0&&vy>0?cov/Math.sqrt(vx*vy):null;}
+function p87Std(a){if(a.length<2)return 0;const m=a.reduce((x,y)=>x+y,0)/a.length;return Math.sqrt(a.reduce((v,x)=>v+(x-m)**2,0)/(a.length-1));}
+function p87MaxDD(rs){let eq=1,peak=1,dd=0;for(const r of rs){eq*=1+r;peak=Math.max(peak,eq);dd=Math.max(dd,(peak-eq)/peak*100);}return dd;}
+function p87Render(report,opt){const names=P6_KEYS.map(k=>P6_NAMES[k]),fmt=x=>x===null?'N/A':x.toFixed(2);$('p87Stats').innerHTML=`<div class="stat"><div class="label">Aligned observations</div><div class="value">${report.n.toLocaleString()}</div></div><div class="stat"><div class="label">Equal-weight portfolio DD</div><div class="value negative">${report.equalDD.toFixed(2)}%</div></div><div class="stat"><div class="label">Inverse-vol portfolio DD</div><div class="value negative">${report.ivDD.toFixed(2)}%</div></div><div class="stat"><div class="label">High-correlation pairs</div><div class="value">${report.highPairs}/${report.pairs}</div></div>`;
+ $('p87Matrix').innerHTML=names.map((name,i)=>`<tr><td><b>${name}</b></td>${names.map((_,j)=>{const v=report.matrix[i][j];const cls=v===null?'muted':v>=opt.threshold?'negative':v<=-opt.threshold?'positive':'';return `<td class="${cls}">${v===null?'—':v.toFixed(2)}</td>`;}).join('')}</tr>`).join('');
+ $('p87Rows').innerHTML=report.markets.map(m=>`<tr><td><b>${m.name}</b></td><td>${(m.vol*100).toFixed(3)}%</td><td>${m.weight.toFixed(1)}%</td><td>${opt.risk.toFixed(2)}%</td><td>${m.candles}</td><td>${m.duplicates}</td><td>${m.gaps}</td></tr>`).join('');
+ $('p87Note').textContent=`${report.markets.length}/5 markets loaded; ${report.n} common return observations. Correlation uses Pearson correlation of aligned close-to-close returns. ${report.highPairs} pair(s) have absolute correlation ≥ ${opt.threshold.toFixed(2)}. Inverse-volatility weights are based on standard deviation per bar and sum to 100%; the per-market risk budget is ${opt.risk.toFixed(2)}% (theoretical aggregate ${ (opt.risk*5).toFixed(2)}% if all five independent positions were simultaneously open). Equal-weight and inverse-vol drawdowns are historical synthetic basket diagnostics, not forecasts. No fees/slippage are included in return correlation; no orders or wallet changes occur.`;}
+async function runPhase87(){const opt={timeframe:$('p87Timeframe').value,count:Number($('p87Candles').value),risk:Number($('p87Risk').value),threshold:Number($('p87Corr').value)};if(!(opt.risk>=.1&&opt.risk<=1&&opt.threshold>=.5&&opt.threshold<=.99)){$('p87Status').textContent='Invalid settings. Risk must be 0.1–1%; correlation threshold 0.50–0.99.';return;}$('p87Run').disabled=true;const datasets=[];try{for(const key of P6_KEYS){$('p87Status').textContent='Downloading closed candles for '+P6_NAMES[key]+'…';try{const q=await p82Fetch(key,opt.timeframe,opt.count);const c=q.candles.filter(x=>Number.isFinite(x.t)&&Number.isFinite(x.c)&&x.c>0).sort((a,b)=>a.t-b.t);const seen=new Set(),unique=[];let duplicates=0;for(const x of c){if(seen.has(x.t)){duplicates++;continue;}seen.add(x.t);unique.push(x);}const ms=({ '15m':900000,'1h':3600000,'4h':14400000,'1d':86400000})[opt.timeframe];let gaps=0;for(let i=1;i<unique.length;i++)if(unique[i].t-unique[i-1].t>ms*1.5)gaps++;datasets.push({key,name:P6_NAMES[key],candles:unique,duplicates,gaps});}catch(e){datasets.push({key,name:P6_NAMES[key],error:e.message,candles:[],duplicates:0,gaps:0});}}
+ const good=datasets.filter(x=>!x.error&&x.candles.length>=100);if(good.length<2)throw Error('At least two markets with 100+ valid closed candles are required.');const maps=good.map(d=>new Map(d.candles.map(c=>[c.t,c.c]))),common=[...maps[0].keys()].filter(t=>maps.every(m=>m.has(t))).sort((a,b)=>a-b);if(common.length<100)throw Error('Only '+common.length+' common timestamps; at least 100 aligned closes required.');const returns=good.map((d,i)=>{const a=[];for(let j=1;j<common.length;j++){const p=maps[i].get(common[j-1]),v=maps[i].get(common[j]);a.push(v/p-1);}return a;});const matrix=good.map((_,i)=>good.map((__,j)=>i===j?1:p87Pearson(returns[i],returns[j])));let highPairs=0,pairs=0;for(let i=0;i<matrix.length;i++)for(let j=i+1;j<matrix.length;j++){pairs++;if(matrix[i][j]!==null&&Math.abs(matrix[i][j])>=opt.threshold)highPairs++;}
+ const vols=returns.map(p87Std),inv=vols.map(v=>v>0?1/v:0),sum=inv.reduce((a,b)=>a+b,0)||1,weights=inv.map(v=>v/sum),equal=returns[0].map((_,t)=>returns.reduce((a,r)=>a+r[t],0)/returns.length),iv=returns[0].map((_,t)=>returns.reduce((a,r,i)=>a+r[t]*weights[i],0));const report={n:common.length-1,equalDD:p87MaxDD(equal),ivDD:p87MaxDD(iv),highPairs,pairs,matrix,markets:good.map((d,i)=>({name:d.name,vol:vols[i],weight:weights[i]*100,candles:d.candles.length,duplicates:d.duplicates,gaps:d.gaps}))};p87Render(report,opt);const saved={savedAt:new Date().toISOString(),opt,report};try{localStorage.setItem('aiTraderPhase87Report',JSON.stringify(saved));}catch(e){}$('p87Status').textContent='Completed · '+good.length+'/5 markets · report saved in this browser';
+ }catch(e){$('p87Status').textContent='Audit stopped: '+e.message;}finally{$('p87Run').disabled=false;}}
+$('p87Run').onclick=runPhase87;$('p87Clear').onclick=()=>{localStorage.removeItem('aiTraderPhase87Report');$('p87Stats').innerHTML='<div class="stat"><div class="label">Aligned observations</div><div class="value">—</div></div><div class="stat"><div class="label">Equal-weight portfolio DD</div><div class="value">—</div></div><div class="stat"><div class="label">Inverse-vol portfolio DD</div><div class="value">—</div></div><div class="stat"><div class="label">High-correlation pairs</div><div class="value">—</div></div>';$('p87Matrix').innerHTML='<tr><td colspan="6" class="muted">Saved Phase 8.7 report cleared.</td></tr>';$('p87Rows').innerHTML='<tr><td colspan="7" class="muted">Run the portfolio audit to view allocation diagnostics.</td></tr>';$('p87Status').textContent='Saved Phase 8.7 report cleared.';};try{const saved87=JSON.parse(localStorage.getItem('aiTraderPhase87Report')||'null');if(saved87?.report){p87Render(saved87.report,saved87.opt);$('p87Status').textContent='Previous Phase 8.7 report restored · '+new Date(saved87.savedAt).toLocaleString();}}catch(e){}
+
+// Phase 8.8 — synchronized block-bootstrap Monte Carlo and correlation stress testing.
+function p88Quantile(a,q){if(!a.length)return 0;const x=[...a].sort((u,v)=>u-v),i=(x.length-1)*q,l=Math.floor(i),h=Math.ceil(i);return x[l]+(x[h]-x[l])*(i-l);}
+function p88PathStats(rows,capital,horizon,stress){let equity=capital,peak=capital,maxDD=0,lossRun=0,maxLossRun=0;for(let t=0;t<horizon;t++){const row=rows[t];const avg=row.reduce((a,b)=>a+b,0)/row.length;let r=0;for(let i=0;i<row.length;i++){const v=stress?0.5*row[i]+0.5*avg:row[i];r+=v/row.length;}r=Math.max(-0.95,Math.min(2,r));equity*=1+r;peak=Math.max(peak,equity);maxDD=Math.max(maxDD,(peak-equity)/peak*100);if(r<0){lossRun++;maxLossRun=Math.max(maxLossRun,lossRun);}else lossRun=0;}return {ending:equity,dd:maxDD,lossRun:maxLossRun};}
+function p88Summarize(paths,capital){const ends=paths.map(x=>x.ending),dds=paths.map(x=>x.dd),runs=paths.map(x=>x.lossRun);return {p5:p88Quantile(ends,.05),median:p88Quantile(ends,.5),p95:p88Quantile(ends,.95),medianDD:p88Quantile(dds,.5),p95DD:p88Quantile(dds,.95),loss:ends.filter(x=>x<capital).length/ends.length*100,half:ends.filter(x=>x<=capital*.5).length/ends.length*100,streak95:p88Quantile(runs,.95)};}
+function p88Row(name,r){return `<tr><td><b>${name}</b></td><td class="negative">$${r.p5.toFixed(2)}</td><td>$${r.median.toFixed(2)}</td><td class="positive">$${r.p95.toFixed(2)}</td><td>${r.medianDD.toFixed(2)}%</td><td class="negative">${r.p95DD.toFixed(2)}%</td><td>${r.loss.toFixed(1)}%</td><td>${r.half.toFixed(2)}%</td></tr>`;}
+function p88Render(report,opt){$('p88Stats').innerHTML=`<div class="stat"><div class="label">Median ending equity</div><div class="value">$${report.base.median.toFixed(2)}</div></div><div class="stat"><div class="label">95th percentile max drawdown</div><div class="value negative">${report.base.p95DD.toFixed(2)}%</div></div><div class="stat"><div class="label">Loss probability</div><div class="value">${report.base.loss.toFixed(1)}%</div></div><div class="stat"><div class="label">50% capital-loss probability</div><div class="value negative">${report.base.half.toFixed(2)}%</div></div>`;$('p88Baseline').innerHTML=p88Row('Baseline block bootstrap',report.base);$('p88Stress').innerHTML=p88Row('Common-factor correlation shock',report.stress);$('p88Note').textContent=`${report.markets.join(', ')} · ${report.observations.toLocaleString()} synchronized return vectors · ${opt.paths.toLocaleString()} paths per scenario · ${opt.horizon} bars · 6-bar blocks. Approx. 95th percentile maximum losing streak: ${report.base.streak95.toFixed(0)} consecutive bars (baseline), ${report.stress.streak95.toFixed(0)} (stress). Starting capital $${opt.capital.toFixed(2)}. This is an equal-weight, no-leverage synthetic basket; transaction costs, funding, liquidity, execution and changing market regimes are not modeled. Probability estimates are conditional on this historical sample and resampling design, not real-world calibrated odds.`;}
+async function runPhase88(){const opt={timeframe:$('p88Timeframe').value,count:Number($('p88Candles').value),paths:Number($('p88Paths').value),horizon:Number($('p88Horizon').value),capital:Number($('p88Capital').value)};if(!(opt.capital>=100&&opt.capital<=1000000)){ $('p88Status').textContent='Starting capital must be $100–$1,000,000.';return;}$('p88Run').disabled=true;const ds=[];try{for(const key of P6_KEYS){$('p88Status').textContent='Downloading closed candles for '+P6_NAMES[key]+'…';const q=await p82Fetch(key,opt.timeframe,opt.count);const c=q.candles.filter(x=>Number.isFinite(x.t)&&Number.isFinite(x.c)&&x.c>0).sort((a,b)=>a.t-b.t);const byTime=new Map();for(const x of c)if(!byTime.has(x.t))byTime.set(x.t,x.c);ds.push({name:P6_NAMES[key],map:byTime});}const common=[...ds[0].map.keys()].filter(t=>ds.every(d=>d.map.has(t))).sort((a,b)=>a-b);if(common.length<150)throw Error('Only '+common.length+' aligned closes. At least 151 are required.');const vectors=[];for(let i=1;i<common.length;i++){const row=[];for(const d of ds){const prev=d.map.get(common[i-1]),now=d.map.get(common[i]);row.push(now/prev-1);}if(row.every(Number.isFinite))vectors.push(row);}if(vectors.length<100)throw Error('Not enough valid aligned return vectors.');$('p88Status').textContent='Running '+opt.paths.toLocaleString()+' baseline and stress paths…';const base=[],stress=[],block=6;for(let p=0;p<opt.paths;p++){const a=[],b=[];while(a.length<opt.horizon){const start=Math.floor(Math.random()*Math.max(1,vectors.length-block+1));for(let j=0;j<block&&a.length<opt.horizon;j++){const row=vectors[Math.min(vectors.length-1,start+j)];a.push(row);b.push(row);}}base.push(p88PathStats(a,opt.capital,opt.horizon,false));stress.push(p88PathStats(b,opt.capital,opt.horizon,true));}const report={base:p88Summarize(base,opt.capital),stress:p88Summarize(stress,opt.capital),observations:vectors.length,markets:ds.map(d=>d.name)};p88Render(report,opt);try{localStorage.setItem('aiTraderPhase88Report',JSON.stringify({savedAt:new Date().toISOString(),opt,report}));}catch(e){}$('p88Status').textContent='Completed · 5/5 markets · '+opt.paths.toLocaleString()+' paths per scenario · saved in this browser';}catch(e){$('p88Status').textContent='Simulation stopped: '+e.message;}finally{$('p88Run').disabled=false;}}
+$('p88Run').onclick=runPhase88;$('p88Clear').onclick=()=>{localStorage.removeItem('aiTraderPhase88Report');$('p88Stats').innerHTML='<div class="stat"><div class="label">Median ending equity</div><div class="value">—</div></div><div class="stat"><div class="label">95th percentile max drawdown</div><div class="value">—</div></div><div class="stat"><div class="label">Loss probability</div><div class="value">—</div></div><div class="stat"><div class="label">50% capital-loss probability</div><div class="value">—</div></div>';$('p88Baseline').innerHTML='<tr><td colspan="8" class="muted">Saved Phase 8.8 report cleared.</td></tr>';$('p88Stress').innerHTML='<tr><td colspan="8" class="muted">Saved Phase 8.8 report cleared.</td></tr>';$('p88Status').textContent='Saved Phase 8.8 report cleared.';};try{const saved88=JSON.parse(localStorage.getItem('aiTraderPhase88Report')||'null');if(saved88?.report){p88Render(saved88.report,saved88.opt);$('p88Status').textContent='Previous Phase 8.8 report restored · '+new Date(saved88.savedAt).toLocaleString();}}catch(e){}
+
+
+// Phase 8.9 — paper-account performance monitor. It never submits or modifies trades.
+const P89_KEY='aiTraderPhase89Monitor';let p89Snapshots=[],p89Timer=null;
+function p89Read(){try{const d=JSON.parse(localStorage.getItem(P89_KEY)||'null');p89Snapshots=Array.isArray(d?.snapshots)?d.snapshots:[];if(d?.running){$('p89Status').textContent='Previous monitoring session found · press Start to resume in this tab.';}}catch(e){p89Snapshots=[];}}
+function p89Save(){try{localStorage.setItem(P89_KEY,JSON.stringify({snapshots:p89Snapshots,running:!!p89Timer,updatedAt:new Date().toISOString()}));}catch(e){$('p89Status').textContent='Browser storage is full; export CSV and clear old snapshots.';}}
+function p89Equity(){let value=0,unreal=0;for(const [k,p] of Object.entries(positions)){const px=currentPrice(k),v=p.qty*px;value+=v;unreal+=v-p.cost-v*FEE;}return {cash:Number(cash)||0,positionValue:value,unrealized:unreal,realized:Number(realized)||0,equity:(Number(cash)||0)+value};}
+function p89TradeTime(x){if(x.ts){const d=new Date(x.ts);return Number.isFinite(d.getTime())?d:null;}const d=new Date(x.time);return Number.isFinite(d.getTime())?d:null;}
+function p89Closed(){return history.filter(x=>x.action==='SELL'&&Number.isFinite(Number(x.pnl)));}
+function p89PeriodPnl(days){const now=new Date(),cutoff=days===1?new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime():Date.now()-days*86400000;return p89Closed().reduce((sum,x)=>{const d=p89TradeTime(x);return sum+(d&&d.getTime()>=cutoff?Number(x.pnl):0);},0);}
+function p89Drawdown(){if(!p89Snapshots.length)return null;let peak=-Infinity,dd=0;for(const x of [...p89Snapshots].sort((a,b)=>a.time-b.time)){peak=Math.max(peak,x.equity);if(peak>0)dd=Math.max(dd,(peak-x.equity)/peak*100);}return dd;}
+function p89Capture(){const e=p89Equity(),now=Date.now(),peak=p89Snapshots.reduce((m,x)=>Math.max(m,x.equity),e.equity);const row={time:now,local:new Date(now).toLocaleString(),...e,drawdown:peak>0?Math.max(0,(peak-e.equity)/peak*100):0};p89Snapshots.push(row);if(p89Snapshots.length>5000)p89Snapshots=p89Snapshots.slice(-5000);p89Save();p89Render();$('p89Status').textContent='Snapshot captured · '+row.local+' · monitoring '+(p89Timer?'running':'paused');}
+function p89Render(){const e=p89Equity(),closed=p89Closed(),wins=closed.filter(x=>Number(x.pnl)>0),losses=closed.filter(x=>Number(x.pnl)<0),grossWin=wins.reduce((a,x)=>a+Number(x.pnl),0),grossLoss=losses.reduce((a,x)=>a+Math.abs(Number(x.pnl)),0),pf=grossLoss?grossWin/grossLoss:(grossWin?Infinity:0),dd=p89Drawdown();
+ $('p89Equity').textContent=money(e.equity);$('p89Equity').className='value '+(e.equity>=START?'positive':'negative');[['p89Day',p89PeriodPnl(1)],['p89Week',p89PeriodPnl(7)],['p89Month',p89PeriodPnl(30)]].forEach(([id,v])=>{$(id).textContent=money(v);$(id).className='value '+(v>=0?'positive':'negative')});$('p89Win').textContent=closed.length?(wins.length/closed.length*100).toFixed(1)+'%':'—';$('p89PF').textContent=closed.length?(pf===Infinity?'∞':pf.toFixed(2)):'—';$('p89DD').textContent=dd===null?'—':dd.toFixed(2)+'%';$('p89Counts').textContent=p89Snapshots.length+' / '+closed.length;
+ $('p89Snapshots').innerHTML=p89Snapshots.slice(-30).reverse().map(x=>`<tr><td>${x.local}</td><td>${money(x.cash)}</td><td>${money(x.positionValue)}</td><td class="${x.unrealized>=0?'positive':'negative'}">${money(x.unrealized)}</td><td>${money(x.realized)}</td><td><b>${money(x.equity)}</b></td><td>${Number(x.drawdown).toFixed(2)}%</td></tr>`).join('')||'<tr><td colspan="7" class="muted">No snapshots yet. Capture one or start monitoring.</td></tr>';
+ const by={};for(const x of closed){const k=x.market||'UNKNOWN';(by[k]??=[]).push(Number(x.pnl));}const entries=Object.entries(by);$('p89Markets').innerHTML=entries.length?entries.map(([k,a])=>{const w=a.filter(v=>v>0),l=a.filter(v=>v<0),gw=w.reduce((u,v)=>u+v,0),gl=l.reduce((u,v)=>u+Math.abs(v),0),f=gl?gw/gl:(gw?Infinity:0),net=a.reduce((u,v)=>u+v,0);return `<tr><td>${marketName(k)}</td><td>${a.length}</td><td class="positive">${w.length}</td><td class="negative">${l.length}</td><td class="${net>=0?'positive':'negative'}">${money(net)}</td><td>${f===Infinity?'∞':f.toFixed(2)}</td><td>${(w.length/a.length*100).toFixed(1)}%</td></tr>`}).join(''):'<tr><td colspan="7" class="muted">No closed paper trades yet.</td></tr>';
+ $('p89Note').textContent=`Current equity includes ${Object.keys(positions).length} open position(s). ${closed.length} closed SELL records included; legacy timestamp parsing may affect period attribution. ${p89Snapshots.length} snapshots stored locally (maximum 5,000). Snapshot drawdown is sampled, not continuous.`;
+}
+function p89Start(){if(p89Timer)return;const ms=Math.max(30,Number($('p89Interval').value)||60)*1000;p89Capture();p89Timer=setInterval(p89Capture,ms);$('p89Start').disabled=true;$('p89Stop').disabled=false;$('p89Status').textContent='Monitoring running · snapshot every '+(ms/1000)+' seconds';p89Save();}
+function p89Stop(){if(p89Timer){clearInterval(p89Timer);p89Timer=null;}$('p89Start').disabled=false;$('p89Stop').disabled=true;$('p89Status').textContent='Monitoring paused · existing snapshots retained';p89Save();}
+function p89Export(){const rows=[['captured_local','cash_usd','open_position_value_usd','unrealized_pnl_usd','realized_pnl_usd','total_equity_usd','snapshot_drawdown_pct'],...p89Snapshots.map(x=>[x.local,x.cash,x.positionValue,x.unrealized,x.realized,x.equity,x.drawdown])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='AI_Trader_Phase8_9_Equity_Snapshots.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);$('p89Status').textContent='CSV export prepared · '+p89Snapshots.length+' snapshots';}
+$('p89Start').onclick=p89Start;$('p89Stop').onclick=p89Stop;$('p89Capture').onclick=p89Capture;$('p89Export').onclick=p89Export;$('p89Clear').onclick=()=>{if(!confirm('Clear all Phase 8.9 snapshots from this browser? This does not clear trades or the paper wallet.'))return;p89Snapshots=[];p89Save();p89Render();$('p89Status').textContent='Phase 8.9 snapshots cleared. Paper trades and wallet unchanged.';};
+p89Read();p89Render();
+
+function refreshDailyCounter(){const today=new Date().toLocaleDateString('en-CA');if(today!==dailyKey){dailyKey=today;tradesToday=0;save();renderStats();}}
+function riskMonitor(){for(const [k,p] of Object.entries({...positions})){const px=currentPrice(k);if(p.source==='AUTO'&&px<=p.stop)closePosition(k,'AUTO STOP LOSS');else if(p.source==='AUTO'&&px>=p.target)closePosition(k,'AUTO TAKE PROFIT')}}
+restore();renderStats();renderHistory();loadMarket();startContinuousScanner();setInterval(()=>{refreshDailyCounter();for(const k of Object.keys(positions))checkStops(k);renderStats()},5000);
+</script></body></html>
