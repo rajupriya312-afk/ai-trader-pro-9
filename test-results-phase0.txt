@@ -1,0 +1,398 @@
+
+> ai-trader-pro@9.0.0-phase0 test:all
+> node --test tests/unit.test.js tests/integration.safety.test.js tests/integration.trading.test.js tests/integration.storage.test.js
+
+TAP version 13
+# Subtest: GitHub Pages sub-path: core.js loads via relative URL, page boots, only expected files requested
+ok 1 - GitHub Pages sub-path: core.js loads via relative URL, page boots, only expected files requested
+  ---
+  duration_ms: 447.368036
+  type: 'test'
+  ...
+# Subtest: fails closed: if core.js is missing the app shows an error and makes NO network calls
+ok 2 - fails closed: if core.js is missing the app shows an error and makes NO network calls
+  ---
+  duration_ms: 618.466517
+  type: 'test'
+  ...
+# Subtest: LIVE_TRADING stays false: URL, localStorage and assignment attempts cannot enable it; only public GETs are made
+ok 3 - LIVE_TRADING stays false: URL, localStorage and assignment attempts cannot enable it; only public GETs are made
+  ---
+  duration_ms: 571.183755
+  type: 'test'
+  ...
+# Subtest: FIX unfinished candle: forming candle never enters closes/candles; signals use the last CLOSED candle
+ok 4 - FIX unfinished candle: forming candle never enters closes/candles; signals use the last CLOSED candle
+  ---
+  duration_ms: 215.6848
+  type: 'test'
+  ...
+# Subtest: FIX unfinished candle: the single-market loadMarket path (not just the scanner) drops the forming candle
+ok 5 - FIX unfinished candle: the single-market loadMarket path (not just the scanner) drops the forming candle
+  ---
+  duration_ms: 180.255362
+  type: 'test'
+  ...
+# Subtest: FIX unfinished candle: backtest data fetchers (p6Fetch, p82Fetch) also drop the forming candle
+ok 6 - FIX unfinished candle: backtest data fetchers (p6Fetch, p82Fetch) also drop the forming candle
+  ---
+  duration_ms: 161.379483
+  type: 'test'
+  ...
+# Subtest: server-clock sync: a local clock that is 3 minutes AHEAD does not turn the forming candle into a closed one
+ok 7 - server-clock sync: a local clock that is 3 minutes AHEAD does not turn the forming candle into a closed one
+  ---
+  duration_ms: 151.575508
+  type: 'test'
+  ...
+# Subtest: ISOLATION: existing 8.9 data is never used as the 9.0 wallet, never modified, and a read-only backup copy is made
+ok 8 - ISOLATION: existing 8.9 data is never used as the 9.0 wallet, never modified, and a read-only backup copy is made
+  ---
+  duration_ms: 1140.222983
+  type: 'test'
+  ...
+# Subtest: ISOLATION: 8.9 and 9.0 pages on the SAME origin never see each other's wallet (both directions)
+ok 9 - ISOLATION: 8.9 and 9.0 pages on the SAME origin never see each other's wallet (both directions)
+  ---
+  duration_ms: 1364.397543
+  type: 'test'
+  ...
+# Subtest: storage: a 9.0 wallet with a missing take-profit is repaired (original kept in backup), not discarded
+ok 10 - storage: a 9.0 wallet with a missing take-profit is repaired (original kept in backup), not discarded
+  ---
+  duration_ms: 402.593528
+  type: 'test'
+  ...
+# Subtest: storage: corrupt / tampered wallets fall back to a fresh $100 wallet, keep a copy, and never crash
+ok 11 - storage: corrupt / tampered wallets fall back to a fresh $100 wallet, keep a copy, and never crash
+  ---
+  duration_ms: 1611.681561
+  type: 'test'
+  ...
+# Subtest: storage/XSS: HTML in saved history is escaped or dropped; nothing executes
+ok 12 - storage/XSS: HTML in saved history is escaped or dropped; nothing executes
+  ---
+  duration_ms: 495.044286
+  type: 'test'
+  ...
+# Subtest: 8.9 features still run: scanner table, 11 agent panels, Time Machine preview, Phase 6 backtest button
+ok 13 - 8.9 features still run: scanner table, 11 agent panels, Time Machine preview, Phase 6 backtest button
+  ---
+  duration_ms: 362.916816
+  type: 'test'
+  ...
+# Subtest: KNOWN 8.9 LIMITATION (characterization): Risk Manager never votes SELL, so an 11/11 SELL consensus (auto exit) can never happen
+ok 14 - KNOWN 8.9 LIMITATION (characterization): Risk Manager never votes SELL, so an 11/11 SELL consensus (auto exit) can never happen
+  ---
+  duration_ms: 117.460296
+  type: 'test'
+  ...
+# Subtest: FIX allocation: auto mode never puts all cash in one trade; limits hold (<=25%/position, <=50% exposure, reserve)
+ok 15 - FIX allocation: auto mode never puts all cash in one trade; limits hold (<=25%/position, <=50% exposure, reserve)
+  ---
+  duration_ms: 839.943064
+  type: 'test'
+  ...
+# Subtest: FIX duplicate trades: repeated scans, mode toggles and a stop-out on the SAME closed candle never re-enter; a NEW closed candle may
+ok 16 - FIX duplicate trades: repeated scans, mode toggles and a stop-out on the SAME closed candle never re-enter; a NEW closed candle may
+  ---
+  duration_ms: 762.645106
+  type: 'test'
+  ...
+# Subtest: FIX duplicate trades survive a page reload (locks are persisted)
+ok 17 - FIX duplicate trades survive a page reload (locks are persisted)
+  ---
+  duration_ms: 1109.559661
+  type: 'test'
+  ...
+# Subtest: FIX validation (UI): invalid stop / target / amount are blocked with a message and change nothing
+ok 18 - FIX validation (UI): invalid stop / target / amount are blocked with a message and change nothing
+  ---
+  duration_ms: 175.13428
+  type: 'test'
+  ...
+# Subtest: FIX sizing (UI): orders above the cap are blocked, a valid one opens with correct stop/target; wide stop shrinks the cap
+ok 19 - FIX sizing (UI): orders above the cap are blocked, a valid one opens with correct stop/target; wide stop shrinks the cap
+  ---
+  duration_ms: 146.407579
+  type: 'test'
+  ...
+# Subtest: max 3 open positions and exposure cap are enforced for manual orders too
+ok 20 - max 3 open positions and exposure cap are enforced for manual orders too
+  ---
+  duration_ms: 125.177749
+  type: 'test'
+  ...
+# Subtest: safe errors: feed DOWN never closes a position at the fake demo price (8.9 bug) and the app stays alive
+ok 21 - safe errors: feed DOWN never closes a position at the fake demo price (8.9 bug) and the app stays alive
+  ---
+  duration_ms: 781.70832
+  type: 'test'
+  ...
+# Subtest: REPRODUCTION: the original 8.9 page closes that same position at the fake demo price (proves the bug was real)
+ok 22 - REPRODUCTION: the original 8.9 page closes that same position at the fake demo price (proves the bug was real)
+  ---
+  duration_ms: 792.813765
+  type: 'test'
+  ...
+# Subtest: safe errors: HTTP 429 sets a backoff and further requests are NOT sent during it
+ok 23 - safe errors: HTTP 429 sets a backoff and further requests are NOT sent during it
+  ---
+  duration_ms: 716.800414
+  type: 'test'
+  ...
+# Subtest: safe errors: a hanging request times out instead of freezing the scanner
+ok 24 - safe errors: a hanging request times out instead of freezing the scanner
+  ---
+  duration_ms: 303.729648
+  type: 'test'
+  ...
+# Subtest: FIX same-candle re-entry: a stop-out that happens BEFORE the scanner evaluates the new candle cannot re-enter on that candle
+ok 25 - FIX same-candle re-entry: a stop-out that happens BEFORE the scanner evaluates the new candle cannot re-enter on that candle
+  ---
+  duration_ms: 420.432171
+  type: 'test'
+  ...
+# Subtest: LIVE_TRADING is false and cannot be changed
+ok 26 - LIVE_TRADING is false and cannot be changed
+  ---
+  duration_ms: 1.936184
+  type: 'test'
+  ...
+# Subtest: placeLiveOrder always throws
+ok 27 - placeLiveOrder always throws
+  ---
+  duration_ms: 0.299163
+  type: 'test'
+  ...
+# Subtest: source contains no live-trading code: no order/account endpoints, keys, signing
+ok 28 - source contains no live-trading code: no order/account endpoints, keys, signing
+  ---
+  duration_ms: 3.279526
+  type: 'test'
+  ...
+# Subtest: only public read-only Binance market-data endpoints are referenced
+ok 29 - only public read-only Binance market-data endpoints are referenced
+  ---
+  duration_ms: 2.437988
+  type: 'test'
+  ...
+# Subtest: LIVE_TRADING cannot be read from URL, query string or storage
+ok 30 - LIVE_TRADING cannot be read from URL, query string or storage
+  ---
+  duration_ms: 3.556283
+  type: 'test'
+  ...
+# Subtest: closedCandlesOnly drops the forming candle and keeps closed ones
+ok 31 - closedCandlesOnly drops the forming candle and keeps closed ones
+  ---
+  duration_ms: 0.281111
+  type: 'test'
+  ...
+# Subtest: closedCandlesOnly boundary: closeTime == now is not yet closed; closeTime < now is
+ok 32 - closedCandlesOnly boundary: closeTime == now is not yet closed; closeTime < now is
+  ---
+  duration_ms: 0.263587
+  type: 'test'
+  ...
+# Subtest: closedCandlesOnly fails closed on bad input
+ok 33 - closedCandlesOnly fails closed on bad input
+  ---
+  duration_ms: 0.284535
+  type: 'test'
+  ...
+# Subtest: closedCandlesOnly also accepts object candles with ct
+ok 34 - closedCandlesOnly also accepts object candles with ct
+  ---
+  duration_ms: 0.352593
+  type: 'test'
+  ...
+# Subtest: limits match the approved values
+ok 35 - limits match the approved values
+  ---
+  duration_ms: 0.454003
+  type: 'test'
+  ...
+# Subtest: REGRESSION: old 3% risk / 1.5% stop case no longer allocates 100% of cash
+ok 36 - REGRESSION: old 3% risk / 1.5% stop case no longer allocates 100% of cash
+  ---
+  duration_ms: 0.54014
+  type: 'test'
+  ...
+# Subtest: hard 3% ceiling cannot be exceeded
+ok 37 - hard 3% ceiling cannot be exceeded
+  ---
+  duration_ms: 0.154533
+  type: 'test'
+  ...
+# Subtest: per-trade 1% risk binds on wide stops (loss at stop <= 1% of equity incl. costs)
+ok 38 - per-trade 1% risk binds on wide stops (loss at stop <= 1% of equity incl. costs)
+  ---
+  duration_ms: 0.264752
+  type: 'test'
+  ...
+# Subtest: max 25% of equity per position (manual order above cap is blocked)
+ok 39 - max 25% of equity per position (manual order above cap is blocked)
+  ---
+  duration_ms: 0.280747
+  type: 'test'
+  ...
+# Subtest: max total exposure 50% of equity
+ok 40 - max total exposure 50% of equity
+  ---
+  duration_ms: 0.136442
+  type: 'test'
+  ...
+# Subtest: max 3 open positions
+ok 41 - max 3 open positions
+  ---
+  duration_ms: 0.165029
+  type: 'test'
+  ...
+# Subtest: 10% cash reserve is never touched
+ok 42 - 10% cash reserve is never touched
+  ---
+  duration_ms: 0.131952
+  type: 'test'
+  ...
+# Subtest: invalid account / stop / amount inputs are rejected, never sized
+ok 43 - invalid account / stop / amount inputs are rejected, never sized
+  ---
+  duration_ms: 0.246257
+  type: 'test'
+  ...
+# Subtest: property: sizing never violates any limit over many random states
+ok 44 - property: sizing never violates any limit over many random states
+  ---
+  duration_ms: 19.233211
+  type: 'test'
+  ...
+# Subtest: stop / target / amount validators
+ok 45 - stop / target / amount validators
+  ---
+  duration_ms: 0.404989
+  type: 'test'
+  ...
+# Subtest: escapeHtml neutralises markup
+ok 46 - escapeHtml neutralises markup
+  ---
+  duration_ms: 0.21434
+  type: 'test'
+  ...
+# Subtest: decideAuto: acts at most once per closed candle
+ok 47 - decideAuto: acts at most once per closed candle
+  ---
+  duration_ms: 0.222905
+  type: 'test'
+  ...
+# Subtest: decideAuto: repeated scans of the same candle yield exactly one action
+ok 48 - decideAuto: repeated scans of the same candle yield exactly one action
+  ---
+  duration_ms: 0.153645
+  type: 'test'
+  ...
+# Subtest: candleKey includes interval so timeframes never collide
+ok 49 - candleKey includes interval so timeframes never collide
+  ---
+  duration_ms: 0.167367
+  type: 'test'
+  ...
+# Subtest: valid 8.9 wallet passes validation unchanged
+ok 50 - valid 8.9 wallet passes validation unchanged
+  ---
+  duration_ms: 8.70693
+  type: 'test'
+  ...
+# Subtest: invalid wallets are rejected
+ok 51 - invalid wallets are rejected
+  ---
+  duration_ms: 0.625036
+  type: 'test'
+  ...
+# Subtest: invalid history rows are dropped with a warning; HTML in time stays a string
+ok 52 - invalid history rows are dropped with a warning; HTML in time stays a string
+  ---
+  duration_ms: 0.13568
+  type: 'test'
+  ...
+# Subtest: 8.9 position with a saved NaN/null take-profit is repaired, not discarded
+ok 53 - 8.9 position with a saved NaN/null take-profit is repaired, not discarded
+  ---
+  duration_ms: 0.13259
+  type: 'test'
+  ...
+# Subtest: backup: existing wallet/positions/history copied byte-for-byte before validation; never overwritten
+ok 54 - backup: existing wallet/positions/history copied byte-for-byte before validation; never overwritten
+  ---
+  duration_ms: 0.651248
+  type: 'test'
+  ...
+# Subtest: backup: nothing to back up, and storage errors do not throw
+ok 55 - backup: nothing to back up, and storage errors do not throw
+  ---
+  duration_ms: 0.313252
+  type: 'test'
+  ...
+# Subtest: invalid wallet raw text is preserved under its own key
+ok 56 - invalid wallet raw text is preserved under its own key
+  ---
+  duration_ms: 0.186694
+  type: 'test'
+  ...
+# Subtest: rate limiter: 429 blocks requests for Retry-After, backs off exponentially, resets on success
+ok 57 - rate limiter: 429 blocks requests for Retry-After, backs off exponentially, resets on success
+  ---
+  duration_ms: 0.333004
+  type: 'test'
+  ...
+# Subtest: the 11 agents are untouched: agentDefs and agentConsensus identical to 8.9
+ok 58 - the 11 agents are untouched: agentDefs and agentConsensus identical to 8.9
+  ---
+  duration_ms: 4.278991
+  type: 'test'
+  ...
+# Subtest: every 8.9 function and every 8.9 element id still exists in 9.0
+ok 59 - every 8.9 function and every 8.9 element id still exists in 9.0
+  ---
+  duration_ms: 43.087103
+  type: 'test'
+  ...
+# Subtest: GitHub Pages: every local reference is relative, exists, and has exact-case path
+ok 60 - GitHub Pages: every local reference is relative, exists, and has exact-case path
+  ---
+  duration_ms: 1.706317
+  type: 'test'
+  ...
+# Subtest: inline script and core parse as valid JavaScript
+ok 61 - inline script and core parse as valid JavaScript
+  ---
+  duration_ms: 3.289822
+  type: 'test'
+  ...
+# Subtest: storage namespace: 9.0 owns only aiTrader9_* keys; 8.9 keys are not "own"
+ok 62 - storage namespace: 9.0 owns only aiTrader9_* keys; 8.9 keys are not "own"
+  ---
+  duration_ms: 0.394161
+  type: 'test'
+  ...
+# Subtest: backup helpers only READ 8.9 keys and only WRITE 9.0-owned keys
+ok 63 - backup helpers only READ 8.9 keys and only WRITE 9.0-owned keys
+  ---
+  duration_ms: 0.315093
+  type: 'test'
+  ...
+# Subtest: source: no direct localStorage writes outside the guard, and no 8.9 key literal in index.html
+ok 64 - source: no direct localStorage writes outside the guard, and no 8.9 key literal in index.html
+  ---
+  duration_ms: 1.814982
+  type: 'test'
+  ...
+1..64
+# tests 64
+# suites 0
+# pass 64
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 15507.472526
