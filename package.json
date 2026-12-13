@@ -1,0 +1,14 @@
+{
+  "name": "ai-trader-pro",
+  "version": "9.0.0-phase0",
+  "private": true,
+  "description": "AI Trader Pro 9.0 - Phase 0 safety foundation (paper trading only)",
+  "scripts": {
+    "test": "node --test tests/unit.test.js",
+    "test:integration": "node --test tests/integration.safety.test.js tests/integration.trading.test.js tests/integration.storage.test.js",
+    "test:all": "node --test tests/unit.test.js tests/integration.safety.test.js tests/integration.trading.test.js tests/integration.storage.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.0"
+  }
+}
